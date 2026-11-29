@@ -144,7 +144,6 @@
     h3 {
       margin: 0;
       color: var(--ink);
-      letter-spacing: -0.015em;
     }
 
     code,
@@ -181,7 +180,7 @@
       align-items: flex-end;
       height: 29px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       cursor: default;
     }
 
@@ -213,19 +212,20 @@
     .mark[data-scene="study"] .in-study,
     .mark[data-scene="talk"] .in-talk { display: inline; }
     .mark[data-scene="talk"] .dog { transform: translate(4px, 0); }
-    .mark[data-scene="talk"] .paw-a,
-    .mark[data-scene="talk"] .paw-b { animation-duration: 1.6s; }
     .mark[data-mood="sleep"] .awake { display: none; }
     .mark[data-mood="sleep"] .asleep { display: inline; }
 
-    .mark .paw-a, .mark .tail-a, .mark .steam-a, .mark .zz-a { animation: frame-a 0.8s steps(1) infinite; }
-    .mark .paw-b, .mark .tail-b, .mark .steam-b, .mark .zz-b { animation: frame-b 0.8s steps(1) infinite; }
-    .mark .tail-a, .mark .tail-b { animation-duration: 0.5s; }
-    .mark .steam-a, .mark .steam-b { animation-duration: 1.4s; }
-    .mark .zz-a, .mark .zz-b { animation-duration: 2.4s; }
+    /* At rest only the eye blinks and the zzz drift; paws, tail and steam move for a
+       few seconds after a scene change (.lively) and while hovered. */
+    .mark .paw-b, .mark .tail-b, .mark .steam-b { opacity: 0; }
+    .mark .zz-a { animation: frame-a 2.4s steps(1) infinite; }
+    .mark .zz-b { animation: frame-b 2.4s steps(1) infinite; }
     .mark .eye { animation: blink 4s steps(1) infinite; }
-    .mark:hover .paw-a, .mark:hover .paw-b { animation-duration: 0.25s; }
-    .mark:hover .tail-a, .mark:hover .tail-b { animation-duration: 0.2s; }
+    :is(.mark.lively, .mark:hover) :is(.paw-a, .tail-a, .steam-a) { animation: frame-a 0.8s steps(1) infinite; }
+    :is(.mark.lively, .mark:hover) :is(.paw-b, .tail-b, .steam-b) { animation: frame-b 0.8s steps(1) infinite; }
+    :is(.mark.lively, .mark:hover) :is(.tail-a, .tail-b) { animation-duration: 0.5s; }
+    :is(.mark.lively, .mark:hover) :is(.steam-a, .steam-b) { animation-duration: 1.4s; }
+    .mark:hover :is(.paw-a, .paw-b) { animation-duration: 0.25s; }
 
     @keyframes frame-a { 50% { opacity: 0; } }
     @keyframes frame-b { 0% { opacity: 0; } 50% { opacity: 1; } }
@@ -233,19 +233,20 @@
 
     .sidebar h1 {
       font-size: 1.7rem;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.15;
+      letter-spacing: -0.015em;
     }
 
     .sidebar .handle {
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .sidebar .role {
-      margin: 14px 0 0 0;
+      margin: 12px 0 0 0;
       color: var(--ink-2);
       font-size: 0.92rem;
       line-height: 1.55;
@@ -253,11 +254,11 @@
 
     .kv {
       margin-top: 24px;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--rule);
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 6px 12px;
+      gap: 4px 12px;
       font-size: 0.82rem;
     }
 
@@ -284,11 +285,11 @@
 
     nav.sections {
       margin-top: 24px;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       font-family: var(--mono);
       font-size: 0.82rem;
     }
@@ -299,8 +300,8 @@
       align-items: baseline;
       color: var(--muted);
       text-decoration: none;
-      padding: 5px 10px;
-      margin-left: -10px;
+      padding: 4px 8px;
+      margin-left: -8px;
       border-radius: 6px;
       transition: color .15s ease, background-color .15s ease;
     }
@@ -339,7 +340,7 @@
       background: transparent;
       border: 1px solid var(--rule);
       border-radius: 6px;
-      padding: 5px 10px;
+      padding: 4px 8px;
       cursor: pointer;
     }
 
@@ -371,7 +372,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 4px 14px;
+      gap: 4px 12px;
       margin-bottom: 24px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--rule);
@@ -380,17 +381,12 @@
     .sec-head .addr {
       font-family: var(--mono);
       font-size: 0.74rem;
-      color: var(--accent);
+      color: var(--muted);
     }
-
-    /* Julia's four colours, cycled through the section addresses */
-    #publications .sec-head .addr, #skills .sec-head .addr { color: var(--green); }
-    #experience .sec-head .addr, #talks .sec-head .addr { color: var(--red); }
-    #education .sec-head .addr { color: var(--blue); }
 
     .sec-head h2 {
       font-size: 1.35rem;
-      font-weight: 650;
+      font-weight: 500;
     }
 
     .sec-head .sig {
@@ -409,16 +405,16 @@
     }
 
     p {
-      margin: 0 0 14px 0;
+      margin: 0 0 16px 0;
     }
 
     .note {
       color: var(--muted);
       font-size: 0.84rem;
-      margin: -8px 0 18px 0;
+      margin: -8px 0 16px 0;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .note::before {
@@ -438,12 +434,12 @@
       border: 1px solid var(--rule);
       border-radius: 10px;
       background: var(--surface);
-      margin: 24px 0 22px 0;
+      margin: 24px 0;
       overflow: hidden;
     }
 
     .stat {
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-left: 1px solid var(--rule);
     }
 
@@ -454,7 +450,7 @@
     .stat .v {
       font-family: var(--mono);
       font-size: 1.35rem;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.2;
       font-variant-numeric: tabular-nums;
     }
@@ -477,8 +473,8 @@
     .code-tabs {
       display: flex;
       align-items: center;
-      gap: 2px;
-      padding: 6px 8px;
+      gap: 4px;
+      padding: 4px 8px;
       border-bottom: 1px solid var(--rule);
       background: var(--surface);
       overflow-x: auto;
@@ -490,18 +486,18 @@
       color: var(--muted);
       background: transparent;
       border: 0;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       white-space: nowrap;
     }
 
     .code-tabs button .dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: currentColor;
       opacity: 0.5;
@@ -514,18 +510,7 @@
 
     .code-tabs button[aria-selected="true"] .dot {
       opacity: 1;
-    }
-
-    .code-tabs button[data-lang="hs"] .dot {
       color: var(--accent);
-    }
-
-    .code-tabs button[data-lang="jl"] .dot {
-      color: var(--green);
-    }
-
-    .code-tabs button[data-lang="asm"] .dot {
-      color: var(--red);
     }
 
     .code-tabs .fname {
@@ -533,13 +518,13 @@
       font-family: var(--mono);
       font-size: 0.72rem;
       color: var(--muted);
-      padding-right: 6px;
+      padding-right: 8px;
       white-space: nowrap;
     }
 
     .code-card pre {
       margin: 0;
-      padding: 16px 18px;
+      padding: 16px 20px;
       font-family: var(--mono);
       font-size: 0.8rem;
       line-height: 1.7;
@@ -593,7 +578,7 @@
       display: inline-block;
       line-height: 1;
       vertical-align: 0.1em;
-      margin-left: 3px;
+      margin-left: 4px;
     }
 
     .star svg {
@@ -613,7 +598,7 @@
     .github-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .github-link svg {
@@ -674,7 +659,7 @@
     }
 
     .biblio .title {
-      font-weight: 600;
+      font-weight: 500;
       font-size: 1rem;
       line-height: 1.4;
       color: var(--ink);
@@ -697,40 +682,17 @@
       margin-top: 2px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      padding: 1px 8px;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      line-height: 1.6;
-    }
-
-    .pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .pill.talk {
-      color: var(--blue);
-    }
-
-    .pill.school {
-      color: var(--red);
-    }
-
-    .pill.poster {
-      color: var(--green);
-    }
-
-    .pill.venue {
+    /* Venue / kind of talk: quiet mono text after the year */
+    .meta .pill {
       color: var(--accent);
+      font-size: inherit;
+      margin: 0;
+    }
+
+    .meta .pill::before {
+      content: "·";
+      color: var(--muted);
+      margin-right: 8px;
     }
 
     /* Timeline entries (Experience / Education) */
@@ -742,7 +704,7 @@
       display: grid;
       grid-template-columns: 140px 1fr;
       gap: 24px;
-      padding: 18px 0;
+      padding: 20px 0;
       border-top: 1px dashed var(--rule);
     }
 
@@ -755,17 +717,17 @@
       font-family: var(--mono);
       font-size: 0.76rem;
       color: var(--muted);
-      padding-top: 3px;
+      padding-top: 4px;
       font-variant-numeric: tabular-nums;
     }
 
     .entry .date .now {
-      color: var(--green);
+      color: var(--accent);
     }
 
     .entry .body h3 {
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.4;
     }
 
@@ -776,16 +738,16 @@
     }
 
     .entry ul {
-      margin: 10px 0 0 0;
-      padding-left: 18px;
+      margin: 12px 0 0 0;
+      padding-left: 16px;
     }
 
     .entry ul ul {
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .entry li {
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       font-size: 0.92rem;
       color: var(--ink-2);
     }
@@ -813,7 +775,7 @@
       display: grid;
       grid-template-columns: 140px 1fr;
       gap: 24px;
-      padding: 14px 0;
+      padding: 16px 0;
       border-top: 1px dashed var(--rule);
     }
 
@@ -831,13 +793,13 @@
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
 
     .chip {
       font-family: var(--mono);
       font-size: 0.76rem;
-      padding: 3px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
       border: 1px solid var(--rule);
       background: var(--surface);
@@ -861,7 +823,7 @@
       justify-content: space-between;
       gap: 20px;
       font-size: 0.9rem;
-      padding: 3px 0;
+      padding: 4px 0;
     }
 
     .lang-row .lvl {
@@ -875,7 +837,7 @@
       font-family: var(--mono);
       font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     footer .uptime { font-variant-numeric: tabular-nums; }
@@ -907,7 +869,7 @@
         width: 100%;
         position: relative;
         height: auto;
-        padding: 36px 16px 0 16px;
+        padding: 40px 16px 0 16px;
       }
 
       .kv {
@@ -960,7 +922,7 @@
       .entry,
       .skill-group {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 8px;
       }
 
       .entry .date {
@@ -970,7 +932,7 @@
       .biblio {
         grid-template-columns: 1fr;
         margin: 0;
-        padding: 14px 0;
+        padding: 16px 0;
       }
 
       .biblio::before {
@@ -1714,11 +1676,16 @@
       study: 'Pixel puppy with glasses reading books',
       talk: 'Pixel puppy presenting slides',
     };
+    let livelyTimer;
     function setPupScene(id) {
       const scene = pupScene[id];
       if (!scene) return;
+      if (pup.dataset.scene === scene) return;
       pup.dataset.scene = scene;
       pup.setAttribute('aria-label', pupLabel[scene]);
+      pup.classList.add('lively');
+      clearTimeout(livelyTimer);
+      livelyTimer = setTimeout(() => pup.classList.remove('lively'), 4000);
     }
     let napTimer;
     function wakePup() {
