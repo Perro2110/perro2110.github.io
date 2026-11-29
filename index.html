@@ -8,7 +8,7 @@
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 26 26' shape-rendering='crispEdges'><rect fill='%233A3A48' x='8' y='2' width='6' height='1'/><rect fill='%233A3A48' x='7' y='3' width='1' height='1'/><rect fill='%231E1E26' x='8' y='3' width='2' height='1'/><rect fill='%23FFFFFF' x='10' y='3' width='4' height='1'/><rect fill='%233A3A48' x='14' y='3' width='2' height='1'/><rect fill='%233A3A48' x='6' y='4' width='1' height='1'/><rect fill='%231E1E26' x='7' y='4' width='2' height='1'/><rect fill='%23FFFFFF' x='9' y='4' width='1' height='1'/><rect fill='%231E1E26' x='10' y='4' width='1' height='1'/><rect fill='%23FFFFFF' x='11' y='4' width='2' height='1'/><rect fill='%233A3A48' x='13' y='4' width='1' height='1'/><rect fill='%231E1E26' x='14' y='4' width='2' height='1'/><rect fill='%233A3A48' x='16' y='4' width='1' height='1'/><rect fill='%233A3A48' x='4' y='5' width='3' height='1'/><rect fill='%231E1E26' x='7' y='5' width='2' height='1'/><rect fill='%23FFFFFF' x='9' y='5' width='4' height='1'/><rect fill='%233A3A48' x='13' y='5' width='1' height='1'/><rect fill='%231E1E26' x='14' y='5' width='2' height='1'/><rect fill='%233A3A48' x='16' y='5' width='1' height='1'/><rect fill='%233A3A48' x='3' y='6' width='1' height='1'/><rect fill='%23FFFFFF' x='4' y='6' width='9' height='1'/><rect fill='%233A3A48' x='13' y='6' width='1' height='1'/><rect fill='%231E1E26' x='14' y='6' width='2' height='1'/><rect fill='%233A3A48' x='16' y='6' width='1' height='1'/><rect fill='%233A3A48' x='4' y='7' width='4' height='1'/><rect fill='%23FFFFFF' x='8' y='7' width='6' height='1'/><rect fill='%233A3A48' x='14' y='7' width='2' height='1'/><rect fill='%238D8D9A' x='0' y='8' width='1' height='1'/><rect fill='%233A3A48' x='9' y='8' width='1' height='1'/><rect fill='%239558B2' x='10' y='8' width='4' height='1'/><rect fill='%233A3A48' x='14' y='8' width='1' height='1'/><rect fill='%238D8D9A' x='1' y='9' width='1' height='1'/><rect fill='%233A3A48' x='8' y='9' width='1' height='1'/><rect fill='%23FFFFFF' x='9' y='9' width='6' height='1'/><rect fill='%233A3A48' x='15' y='9' width='1' height='1'/><rect fill='%238D8D9A' x='2' y='10' width='1' height='1'/><rect fill='%233A3A48' x='7' y='10' width='1' height='1'/><rect fill='%23FFFFFF' x='8' y='10' width='4' height='1'/><rect fill='%231E1E26' x='12' y='10' width='2' height='1'/><rect fill='%23FFFFFF' x='14' y='10' width='2' height='1'/><rect fill='%233A3A48' x='16' y='10' width='1' height='1'/><rect fill='%233A3A48' x='21' y='10' width='1' height='1'/><rect fill='%238D8D9A' x='3' y='11' width='1' height='1'/><rect fill='%233A3A48' x='5' y='11' width='2' height='1'/><rect fill='%23FFFFFF' x='7' y='11' width='4' height='1'/><rect fill='%231E1E26' x='11' y='11' width='3' height='1'/><rect fill='%23FFFFFF' x='14' y='11' width='2' height='1'/><rect fill='%233A3A48' x='16' y='11' width='1' height='1'/><rect fill='%233A3A48' x='20' y='11' width='1' height='1'/><rect fill='%238D8D9A' x='3' y='12' width='1' height='1'/><rect fill='%233A3A48' x='4' y='12' width='1' height='1'/><rect fill='%23FFFFFF' x='5' y='12' width='2' height='1'/><rect fill='%233A3A48' x='7' y='12' width='2' height='1'/><rect fill='%23FFFFFF' x='9' y='12' width='8' height='1'/><rect fill='%233A3A48' x='17' y='12' width='3' height='1'/><rect fill='%238D8D9A' x='3' y='13' width='6' height='1'/><rect fill='%233A3A48' x='9' y='13' width='1' height='1'/><rect fill='%23FFFFFF' x='10' y='13' width='2' height='1'/><rect fill='%233A3A48' x='12' y='13' width='3' height='1'/><rect fill='%23FFFFFF' x='15' y='13' width='3' height='1'/><rect fill='%233A3A48' x='18' y='13' width='2' height='1'/></svg>">
   <meta name="description"
-    content="Marco Perrotta — symbolic AI, interpretable machine learning and computational logic. Research Assistant at ACLAI LAB, Ferrara.">
+    content="Marco Perrotta — symbolic machine learning and interpretability, where they meet theory of computation, operations research and modal logic. Research Assistant at ACLAI LAB, Ferrara.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1027,6 +1027,37 @@
       }
     }
 
+    /* Easter eggs: hovering an interest in About makes the puppy puff out symbols */
+    .egg {
+      text-decoration: underline dotted var(--rule);
+      text-underline-offset: 3px;
+    }
+
+    .puff {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      animation: puff 2.6s ease-out forwards;
+    }
+
+    .puff svg {
+      display: block;
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+
+    @keyframes puff {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1319,7 +1350,7 @@
       </div>
       <h1>Marco Perrotta</h1>
       <div class="handle">@Perro2110</div>
-      <p class="role">Symbolic artificial intelligence, interpretable machine learning and computational logic.</p>
+      <p class="role">Symbolic and interpretable machine learning, where it meets theory of computation, operations research and modal logic.</p>
 
       <dl class="kv">
         <dt>loc</dt>
@@ -1363,8 +1394,10 @@
         </header>
 
         <p>
-          I'm a student and researcher in Artificial Intelligence based in Ferrara, with a particular interest in
-          symbolic AI, interpretable machine learning and computational logic. I work as a Research Assistant at
+          I'm a student and researcher in Artificial Intelligence based in Ferrara. My main interests are <span class="egg" data-egg="trees">symbolic
+          machine learning</span> and interpretability, and above all the places where they meet three other fields: the
+          <span class="egg" data-egg="complexity">theory of computation</span>, <span class="egg"
+            data-egg="or">operations research</span>, and <span class="egg" data-egg="modal">modal logic</span>. I work as a Research Assistant at
           ACLAI LAB, where I contribute to the development of open-source tools for symbolic learning and rule
           extraction from complex models, always looking for a balance between formal rigor and practical
           usefulness.
@@ -1425,9 +1458,9 @@
             <span class="fname" id="fname">marco.c</span>
           </div>
           <pre id="code-jl" role="tabpanel" aria-labelledby="tab-jl"
-            hidden><span class="ln"><span class="k">struct</span> <span class="t">Researcher</span></span><span class="ln">    name<span class="k">::</span><span class="t">String</span></span><span class="ln">    base<span class="k">::</span><span class="t">Symbol</span></span><span class="ln">    interests<span class="k">::</span><span class="t">Vector</span>{<span class="t">Symbol</span>}</span><span class="ln"><span class="k">end</span></span><span class="ln"></span><span class="ln"><span class="k">using</span> <span class="t">Sole</span>  <span class="c"># symbolic learning, made in Ferrara</span></span><span class="ln"></span><span class="ln">marco <span class="k">=</span> <span class="t">Researcher</span>(<span class="s">"Marco Perrotta"</span>, <span class="n">:Ferrara</span>,</span><span class="ln">    [<span class="n">:symbolic_ai</span>, <span class="n">:interpretable_ml</span>, <span class="n">:logic</span>])</span></pre>
+            hidden><span class="ln"><span class="k">struct</span> <span class="t">Researcher</span></span><span class="ln">    name<span class="k">::</span><span class="t">String</span></span><span class="ln">    base<span class="k">::</span><span class="t">Symbol</span></span><span class="ln">    interests<span class="k">::</span><span class="t">Vector</span>{<span class="t">Symbol</span>}</span><span class="ln"><span class="k">end</span></span><span class="ln"></span><span class="ln"><span class="k">using</span> <span class="t">Sole</span>  <span class="c"># symbolic learning, made in Ferrara</span></span><span class="ln"></span><span class="ln">marco <span class="k">=</span> <span class="t">Researcher</span>(<span class="s">"Marco Perrotta"</span>, <span class="n">:Ferrara</span>,</span><span class="ln">    [<span class="n">:symbolic_ml</span>, <span class="n">:interpretability</span>, <span class="n">:computation</span>,</span><span class="ln">     <span class="n">:operations_research</span>, <span class="n">:modal_logic</span>])</span></pre>
           <pre id="code-c" role="tabpanel"
-            aria-labelledby="tab-c"><span class="ln"><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span></span><span class="ln"><span class="k">#include</span> <span class="s">"sole.h"</span>  <span class="c">/* symbolic learning, made in Ferrara */</span></span><span class="ln"></span><span class="ln"><span class="k">typedef struct</span> {</span><span class="ln">    <span class="k">const char</span> *name, *base;</span><span class="ln">    <span class="k">const char</span> *interests[<span class="n">3</span>];</span><span class="ln">} <span class="t">Researcher</span>;</span><span class="ln"></span><span class="ln"><span class="k">int</span> main(<span class="k">void</span>) {</span><span class="ln">    <span class="t">Researcher</span> marco = { <span class="s">"Marco Perrotta"</span>, <span class="s">"Ferrara"</span>,</span><span class="ln">        { <span class="s">"symbolic AI"</span>, <span class="s">"interpretable ML"</span>, <span class="s">"logic"</span> } };</span><span class="ln">    puts(marco.name);  <span class="c"></span></span><span class="ln">    <span class="k">return</span> <span class="n">0</span>;</span><span class="ln">}</span></pre>
+            aria-labelledby="tab-c"><span class="ln"><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span></span><span class="ln"><span class="k">#include</span> <span class="s">"sole.h"</span>  <span class="c">/* symbolic learning, made in Ferrara */</span></span><span class="ln"></span><span class="ln"><span class="k">typedef struct</span> {</span><span class="ln">    <span class="k">const char</span> *name, *base;</span><span class="ln">    <span class="k">const char</span> *interests[<span class="n">5</span>];</span><span class="ln">} <span class="t">Researcher</span>;</span><span class="ln"></span><span class="ln"><span class="k">int</span> main(<span class="k">void</span>) {</span><span class="ln">    <span class="t">Researcher</span> marco = { <span class="s">"Marco Perrotta"</span>, <span class="s">"Ferrara"</span>,</span><span class="ln">        { <span class="s">"symbolic ML"</span>, <span class="s">"interpretability"</span>, <span class="s">"computation"</span>,</span><span class="ln">          <span class="s">"operations research"</span>, <span class="s">"modal logic"</span> } };</span><span class="ln">    puts(marco.name);</span><span class="ln">    <span class="k">return</span> <span class="n">0</span>;</span><span class="ln">}</span></pre>
           <pre id="code-asm" role="tabpanel" aria-labelledby="tab-asm"
             hidden><span class="ln">        <span class="k">.data</span></span><span class="ln">name:   <span class="k">.asciiz</span> <span class="s">"Marco Perrotta\n"</span></span><span class="ln"></span><span class="ln">        <span class="k">.text</span></span><span class="ln">main:   <span class="k">la</span>   <span class="t">$a0</span>, name</span><span class="ln">        <span class="k">li</span>   <span class="t">$v0</span>, <span class="n">4</span>          <span class="c"># print_string</span></span><span class="ln">        <span class="k">syscall</span></span><span class="ln">        <span class="k">li</span>   <span class="t">$v0</span>, <span class="n">10</span>         <span class="c"># exit</span></span><span class="ln">        <span class="k">syscall</span></span></pre>
         </div>
@@ -1782,6 +1815,9 @@
             <span class="chip">Machine Learning</span>
             <span class="chip">Interpretable ML</span>
             <span class="chip">Symbolic Learning</span>
+            <span class="chip">Theory of Computation</span>
+            <span class="chip">Operations Research</span>
+            <span class="chip">Modal Logic</span>
             <span class="chip">Database Design</span>
             <span class="chip">Network Management</span>
           </div>
@@ -1832,6 +1868,58 @@
     ['scroll', 'pointermove', 'keydown', 'touchstart'].forEach(ev =>
       window.addEventListener(ev, wakePup, { passive: true }));
     wakePup();
+
+    // ---- Easter eggs: symbols puff out of the puppy while an interest is hovered ----
+    const TREE = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 3v3M7 6 3.5 9M7 6l3.5 3"/>' +
+      '<circle cx="7" cy="2.5" r="1.5"/><circle cx="3" cy="10.5" r="1.5"/><circle cx="11" cy="10.5" r="1.5"/></svg>';
+    const eggs = {
+      modal: { color: 'var(--accent)', items: ['◇', '□', '◇p', '□p', '◇□φ', '□(p→q)'] },
+      trees: { color: 'var(--green)', items: [TREE, TREE, TREE, 'x₁ ≤ 3', 'if … then'] },
+      complexity: { color: 'var(--blue)', items: ['P', 'NP', 'NP-hard', 'coNP', 'PSPACE', 'P ≟ NP'] },
+      or: { color: 'var(--red)', items: ['xᵢ ≥ yᵢ', 'LP', 'ILP', 'max cᵀx', 'Ax ≤ b', 'x ∈ ℤⁿ'] },
+    };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    function puff(kind, from) {
+      const egg = eggs[kind];
+      const el = document.createElement('span');
+      el.className = 'puff';
+      el.innerHTML = egg.items[Math.floor(Math.random() * egg.items.length)];
+      el.style.color = egg.color;
+      el.style.left = from.x + 'px';
+      el.style.top = from.y + 'px';
+      el.style.setProperty('--dx', (20 + Math.random() * 70) + 'px');
+      el.style.setProperty('--dy', (-30 - Math.random() * 50) + 'px');
+      setTimeout(() => el.remove(), 2700); // not animationend: it never fires in hidden tabs
+      document.body.appendChild(el);
+      const all = document.querySelectorAll('.puff');
+      if (all.length > 6) all[0].remove();
+    }
+    document.querySelectorAll('.egg').forEach(word => {
+      let timer;
+      word.addEventListener('pointerenter', () => {
+        if (calm.matches) return;
+        // from the puppy when it is on screen (desktop sidebar), else from the word itself
+        // the eye pixel marks the head, whatever the scene or pose
+        const r = pup.querySelector(pup.dataset.mood === 'sleep' ? '.asleep .e' : '.awake .eye').getBoundingClientRect();
+        const w = word.getBoundingClientRect();
+        const from = r.bottom > 0 && r.top < innerHeight
+          ? { x: r.left, y: r.top - 6 }
+          : { x: w.left + w.width / 2, y: w.top };
+        pup.classList.add('lively');
+        clearTimeout(livelyTimer);
+        clearInterval(timer);
+        puff(word.dataset.egg, from);
+        timer = setInterval(() => {
+          // strictly while the pointer is on the word: stop if a leave was missed
+          if (!word.matches(':hover')) { clearInterval(timer); return; }
+          puff(word.dataset.egg, from);
+        }, 700);
+      });
+      word.addEventListener('pointerleave', () => {
+        clearInterval(timer);
+        livelyTimer = setTimeout(() => pup.classList.remove('lively'), 1500);
+      });
+    });
 
     // ---- Active section in nav ----
     const links = document.querySelectorAll('nav.sections a');
