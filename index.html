@@ -1103,6 +1103,121 @@
         display: none;
       }
     }
+
+    /* ============================================================
+       Minimal variant: one column of plain text on the night terminal,
+       header line on top, no cards, no boxes, no borders.
+       ============================================================ */
+    body { background-image: none; font-size: 14px; }
+
+    .layout { display: block; max-width: 880px; padding: 24px 24px 64px; min-height: 0; }
+
+    .sidebar {
+      position: static; width: auto; height: auto; overflow: visible;
+      padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+    }
+    .mark { height: auto; border: 0; margin: 0; align-self: center; }
+    .sidebar h1 { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--link); }
+    .sidebar .handle { margin: 0; }
+    nav.sections {
+      order: 1; flex-basis: 100%; flex-direction: row; flex-wrap: wrap;
+      margin: 0; padding: 0; border: 0; gap: 0 12px;
+    }
+    nav.sections a { padding: 0; margin: 0; background: none; color: var(--link); }
+    nav.sections a.active { background: none; color: var(--ink); }
+    nav.sections a .addr { display: none; }
+    nav.sections .lbl::before, nav.sections .lbl::after { opacity: 1; }
+    .sidebar .role { order: 2; flex-basis: 100%; margin: 16px 0 0; color: var(--ink-2); font-size: inherit; }
+    .kv {
+      order: 3; flex-basis: 100%; margin: 8px 0 0; padding: 0; border: 0;
+      display: flex; flex-wrap: wrap; gap: 0 16px; font-size: inherit;
+    }
+    .kv dt { display: none; }
+    .kv dd a { color: var(--link); text-decoration: none; }
+    .sidebar-foot { order: 4; flex-basis: 100%; margin: 8px 0 0; padding: 0; justify-content: flex-start; gap: 16px; }
+    .theme-toggle { border: 0; padding: 0; font-size: inherit; color: var(--link); }
+    .theme-toggle::before { content: "["; } .theme-toggle::after { content: "]"; }
+    .cv-link { font-size: inherit; text-decoration: none; }
+    .cv-link::before { content: "["; } .cv-link::after { content: "]"; }
+
+    main { padding: 0; margin-top: 40px; border: 0; }
+    section { max-width: none; margin-bottom: 48px; }
+
+    .sec-head { display: block; border: 0; padding: 0; margin-bottom: 16px; }
+    .sec-head .addr, .sec-head .sig { display: none; }
+    .sec-head h2 { font-size: inherit; font-weight: 400; color: var(--ink); }
+    .sec-head h2::before { content: "--- "; } .sec-head h2::after { content: " ---"; }
+
+    .note { margin: 0 0 8px; }
+    .note + .note { margin-top: 0; }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 4px 24px; border: 0; background: none; border-radius: 0; margin: 16px 0; }
+    .stat { display: flex; gap: 8px; align-items: baseline; padding: 0; border: 0 !important; }
+    .stat .v { font-size: inherit; font-weight: 400; color: var(--accent); }
+    .stat .l { font-size: inherit; }
+
+    .code-card { border: 0; background: none; border-radius: 0; margin-top: 16px; }
+    .code-tabs { padding: 0 0 8px; border: 0; background: none; gap: 12px; }
+    .code-tabs button { padding: 0; font-size: inherit; background: none !important; color: var(--link); }
+    .code-tabs button .dot { display: none; }
+    .code-tabs button::before { content: "["; } .code-tabs button::after { content: "]"; }
+    .code-tabs button[aria-selected="true"] { color: var(--ink); }
+    .code-tabs .fname { font-size: inherit; }
+    .code-card pre { padding: 0 0 0 16px; font-size: inherit; border-left: 1px solid var(--rule); }
+    .code-card pre .ln::before { display: none; }
+
+    .biblio { margin: 0; padding: 8px 0; border-radius: 0; grid-template-columns: 40px 1fr; }
+    .biblio:hover { background: none; }
+    .biblio .title { font-weight: 400; color: var(--ink); }
+    .biblio .meta, .biblio .venue, .biblio::before { font-size: inherit; }
+
+    .entry, .skill-group { border: 0; padding: 8px 0; grid-template-columns: 136px 1fr; }
+    .entry .date, .skill-group .label { font-size: inherit; padding-top: 0; }
+    .entry .body h3 { font-size: inherit; font-weight: 400; }
+    .entry .org, .entry li { font-size: inherit; }
+
+    .chips { gap: 0 16px; }
+    .chip { border: 0; background: none; padding: 0; font-size: inherit; border-radius: 0; }
+    .chip.fav { background: none; }
+
+    footer { border: 0; padding: 0; font-size: inherit; }
+
+    /* Puppy as terminal line art: no fur fill, one ink for the drawing,
+       link green for the props, like the rest of the page */
+    .mark .w { fill: none; }
+    .mark .o, .mark .t, .mark .e { fill: var(--ink-2); }
+    .mark .c, .mark .r, .mark .b, .mark .n { fill: var(--link); }
+    .mark .g, .mark .s, .mark .z { fill: var(--muted); }
+    .mark svg { width: 31px; height: 17px; }
+
+    @media (max-width: 880px) {
+      .layout { padding: 16px 16px 48px; }
+      .sidebar { padding: 0; }
+      nav.sections { overflow: visible; padding: 0; }
+      main { padding: 0; border: 0; margin-top: 32px; }
+      .entry, .skill-group { grid-template-columns: 1fr; gap: 0; }
+      .biblio { grid-template-columns: 1fr; }
+    }
+
+    /* Sticky top bar: puppy, name and the section links stay while scrolling */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+      margin: -24px 0 0; padding: 16px 0 8px;
+      background: var(--bg);
+      box-shadow: 0 1px 0 var(--rule);
+    }
+    .topbar h1 { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--link); margin: 0; }
+    .topbar .handle { margin: 0; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+    .sidebar { margin-top: 16px; }
+    section { scroll-margin-top: 88px; }
+
+    @media (max-width: 880px) {
+      .topbar { margin-top: -16px; padding: 12px 0 8px; }
+      .topbar nav.sections { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .topbar nav.sections a { flex-shrink: 0; }
+      section { scroll-margin-top: 80px; }
+    }
   </style>
 </head>
 
@@ -1110,7 +1225,7 @@
 
   <div class="layout">
 
-    <aside class="sidebar">
+    <header class="topbar">
       <div class="mark" id="mark" role="img" aria-label="Pixel puppy at work" title="woof." data-scene="code">
         <svg viewBox="0 0 26 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g class="awake">
@@ -1350,6 +1465,19 @@
       </div>
       <h1>Marco Perrotta</h1>
       <div class="handle">@Perro2110</div>
+      <nav class="sections" aria-label="Sections">
+        <a href="#about"><span class="addr">0x00</span><span class="lbl">about</span></a>
+        <a href="#publications"><span class="addr">0x04</span><span class="lbl">publications</span></a>
+        <a href="#talks"><span class="addr">0x08</span><span class="lbl">talks</span></a>
+        <a href="#experience"><span class="addr">0x0C</span><span class="lbl">experience</span></a>
+        <a href="#teaching"><span class="addr">0x10</span><span class="lbl">teaching</span></a>
+        <a href="#grants"><span class="addr">0x14</span><span class="lbl">grants</span></a>
+        <a href="#education"><span class="addr">0x18</span><span class="lbl">education</span></a>
+        <a href="#skills"><span class="addr">0x1C</span><span class="lbl">skills</span></a>
+      </nav>
+    </header>
+
+    <aside class="sidebar">
       <p class="role">Symbolic and interpretable machine learning, where it meets theory of computation, operations research and modal logic.</p>
 
       <dl class="kv">
@@ -1366,16 +1494,6 @@
         <dd><a href="https://perro2110.github.io/my_desktop" target="_blank" rel="noopener">my_desktop</a></dd>
       </dl>
 
-      <nav class="sections" aria-label="Sections">
-        <a href="#about"><span class="addr">0x00</span><span class="lbl">about</span></a>
-        <a href="#publications"><span class="addr">0x04</span><span class="lbl">publications</span></a>
-        <a href="#talks"><span class="addr">0x08</span><span class="lbl">talks</span></a>
-        <a href="#experience"><span class="addr">0x0C</span><span class="lbl">experience</span></a>
-        <a href="#teaching"><span class="addr">0x10</span><span class="lbl">teaching</span></a>
-        <a href="#grants"><span class="addr">0x14</span><span class="lbl">grants</span></a>
-        <a href="#education"><span class="addr">0x18</span><span class="lbl">education</span></a>
-        <a href="#skills"><span class="addr">0x1C</span><span class="lbl">skills</span></a>
-      </nav>
 
       <div class="sidebar-foot">
         <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle colour theme">theme:
@@ -1924,16 +2042,27 @@
     // ---- Active section in nav ----
     const links = document.querySelectorAll('nav.sections a');
     const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const link = document.querySelector(`nav.sections a[href="#${entry.target.id}"]`);
-        links.forEach(l => l.classList.remove('active'));
-        if (link) link.classList.add('active');
-        setPupScene(entry.target.id);
-      });
-    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
-    sections.forEach(s => { if (s) observer.observe(s); });
+    // The active section is the last one whose top has passed under the sticky bar;
+    // at the very bottom of the page it is the last section, even if it is short.
+    const bar = document.querySelector('.topbar');
+    let activeId;
+    function markActive() {
+      const line = bar.getBoundingClientRect().bottom + 24;
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      let current = sections[0];
+      for (const sec of sections) if (sec && sec.getBoundingClientRect().top <= line) current = sec;
+      if (atEnd) current = sections[sections.length - 1];
+      if (current.id === activeId) return;
+      activeId = current.id;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current.id));
+      // on phones the links scroll sideways: keep the lit one in view
+      const lit = document.querySelector('nav.sections a.active');
+      if (lit) lit.parentElement.scrollTo({ left: lit.offsetLeft - lit.parentElement.offsetLeft - 16 });
+      setPupScene(current.id);
+    }
+    addEventListener('scroll', markActive, { passive: true });
+    addEventListener('resize', markActive);
+    markActive();
 
     // ---- Stats: count straight from the DOM so they never drift ----
     document.querySelectorAll('[data-count]').forEach(el => {
