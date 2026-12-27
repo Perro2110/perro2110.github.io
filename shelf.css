@@ -84,7 +84,7 @@ a.spine.on { transform: translateY(-10px); background-color: var(--c); color: va
 
 /* ---- Music: a sleeve in pixels, the record slides out ---- */
 .hint { margin: 0 0 32px; color: var(--muted); }
-.records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; margin-bottom: 48px; }
+.records { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; margin-bottom: 48px; }
 .records a { display: block; color: var(--ink); }
 .cover { position: relative; display: block; width: 78%; max-width: 208px; aspect-ratio: 1; margin-bottom: 12px; }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -139,7 +139,7 @@ a.spine.on { transform: translateY(-10px); background-color: var(--c); color: va
   .layout { padding: 0 16px 48px; }
   .topbar { padding-top: 12px; }
   .spine { --k: .85; }
-  .records { gap: 16px 12px; }
+  .records { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .mark * { animation: none !important; } .spine, .disc { transition: none; } }
 @media print { .topbar { position: static; } nav, #themeToggle { display: none !important; } }
