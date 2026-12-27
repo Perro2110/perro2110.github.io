@@ -52,9 +52,9 @@ nav a::before, button::before { content: "["; }
 nav a::after, button::after { content: "]"; }
 #themeToggle { margin-left: auto; }
 
-h1, h2 { font-size: inherit; font-weight: 400; margin: 0 0 16px; }
-h1::before, h2::before { content: "--- "; }
-h1::after, h2::after { content: " ---"; }
+h2 { font-size: inherit; font-weight: 400; margin: 0 0 16px; }
+h2::before { content: "--- "; }
+h2::after { content: " ---"; }
 main { margin-top: 40px; }
 ol, ul { list-style: none; margin: 0; padding: 0; }
 .red { --c: var(--red); } .green { --c: var(--link); } .blue { --c: var(--blue); } .purple { --c: var(--accent); }
@@ -89,7 +89,6 @@ dialog p { margin: 0 0 8px; }
 dialog button { margin-top: 16px; }
 
 /* ---- Music: a sleeve in pixels, the record slides out ---- */
-.hint { margin: 0 0 32px; color: var(--muted); }
 .records { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-bottom: 40px; font-size: 13px; line-height: 1.5; }
 .records a { display: block; color: var(--ink); }
 .cover { position: relative; display: block; width: 76px; aspect-ratio: 1; margin-bottom: 8px; }
@@ -180,5 +179,6 @@ dialog button { margin-top: 16px; }
   .spine { --k: .85; }
   .records { gap: 24px 12px; }
 }
+@media (max-width: 350px) { .spine { --k: .72; } }
 @media (prefers-reduced-motion: reduce) { .mark *, .holes, .key, .pawn { animation: none !important; } .spine, .disc, .left, .right { transition: none; } }
 @media print { .topbar { position: static; } nav, #themeToggle { display: none !important; } }
