@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>marco.pl — Marco Perrotta</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 26 26' shape-rendering='crispEdges'><rect fill='%233A3A48' x='8' y='2' width='6' height='1'/><rect fill='%233A3A48' x='7' y='3' width='1' height='1'/><rect fill='%231E1E26' x='8' y='3' width='2' height='1'/><rect fill='%23FFFFFF' x='10' y='3' width='4' height='1'/><rect fill='%233A3A48' x='14' y='3' width='2' height='1'/><rect fill='%233A3A48' x='6' y='4' width='1' height='1'/><rect fill='%231E1E26' x='7' y='4' width='2' height='1'/><rect fill='%23FFFFFF' x='9' y='4' width='1' height='1'/><rect fill='%231E1E26' x='10' y='4' width='1' height='1'/><rect fill='%23FFFFFF' x='11' y='4' width='2' height='1'/><rect fill='%233A3A48' x='13' y='4' width='1' height='1'/><rect fill='%231E1E26' x='14' y='4' width='2' height='1'/><rect fill='%233A3A48' x='16' y='4' width='1' height='1'/><rect fill='%233A3A48' x='4' y='5' width='3' height='1'/><rect fill='%231E1E26' x='7' y='5' width='2' height='1'/><rect fill='%23FFFFFF' x='9' y='5' width='4' height='1'/><rect fill='%233A3A48' x='13' y='5' width='1' height='1'/><rect fill='%231E1E26' x='14' y='5' width='2' height='1'/><rect fill='%233A3A48' x='16' y='5' width='1' height='1'/><rect fill='%233A3A48' x='3' y='6' width='1' height='1'/><rect fill='%23FFFFFF' x='4' y='6' width='9' height='1'/><rect fill='%233A3A48' x='13' y='6' width='1' height='1'/><rect fill='%231E1E26' x='14' y='6' width='2' height='1'/><rect fill='%233A3A48' x='16' y='6' width='1' height='1'/><rect fill='%233A3A48' x='4' y='7' width='4' height='1'/><rect fill='%23FFFFFF' x='8' y='7' width='6' height='1'/><rect fill='%233A3A48' x='14' y='7' width='2' height='1'/><rect fill='%238D8D9A' x='0' y='8' width='1' height='1'/><rect fill='%233A3A48' x='9' y='8' width='1' height='1'/><rect fill='%239558B2' x='10' y='8' width='4' height='1'/><rect fill='%233A3A48' x='14' y='8' width='1' height='1'/><rect fill='%238D8D9A' x='1' y='9' width='1' height='1'/><rect fill='%233A3A48' x='8' y='9' width='1' height='1'/><rect fill='%23FFFFFF' x='9' y='9' width='6' height='1'/><rect fill='%233A3A48' x='15' y='9' width='1' height='1'/><rect fill='%238D8D9A' x='2' y='10' width='1' height='1'/><rect fill='%233A3A48' x='7' y='10' width='1' height='1'/><rect fill='%23FFFFFF' x='8' y='10' width='4' height='1'/><rect fill='%231E1E26' x='12' y='10' width='2' height='1'/><rect fill='%23FFFFFF' x='14' y='10' width='2' height='1'/><rect fill='%233A3A48' x='16' y='10' width='1' height='1'/><rect fill='%233A3A48' x='21' y='10' width='1' height='1'/><rect fill='%238D8D9A' x='3' y='11' width='1' height='1'/><rect fill='%233A3A48' x='5' y='11' width='2' height='1'/><rect fill='%23FFFFFF' x='7' y='11' width='4' height='1'/><rect fill='%231E1E26' x='11' y='11' width='3' height='1'/><rect fill='%23FFFFFF' x='14' y='11' width='2' height='1'/><rect fill='%233A3A48' x='16' y='11' width='1' height='1'/><rect fill='%233A3A48' x='20' y='11' width='1' height='1'/><rect fill='%238D8D9A' x='3' y='12' width='1' height='1'/><rect fill='%233A3A48' x='4' y='12' width='1' height='1'/><rect fill='%23FFFFFF' x='5' y='12' width='2' height='1'/><rect fill='%233A3A48' x='7' y='12' width='2' height='1'/><rect fill='%23FFFFFF' x='9' y='12' width='8' height='1'/><rect fill='%233A3A48' x='17' y='12' width='3' height='1'/><rect fill='%238D8D9A' x='3' y='13' width='6' height='1'/><rect fill='%233A3A48' x='9' y='13' width='1' height='1'/><rect fill='%23FFFFFF' x='10' y='13' width='2' height='1'/><rect fill='%233A3A48' x='12' y='13' width='3' height='1'/><rect fill='%23FFFFFF' x='15' y='13' width='3' height='1'/><rect fill='%233A3A48' x='18' y='13' width='2' height='1'/></svg>">
+  <meta name="description" content="Marco Perrotta's CV as a Prolog program you can query.">
+  <link rel="canonical" href="https://perro2110.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0F0F23;
+      --ink: #E4E4EC;
+      --ink-2: #C2C2CE;
+      --muted: #8A8AA6;
+      --rule: #262646;
+      --accent: #AA79C1;
+      --link: #60AD51;
+      --blue: #6682DF;
+      --red: #D5635C;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      color-scheme: dark;
+    }
+
+    /* Light is warm paper, like a night-shift screen: no cold blue in the
+       surfaces, and the blue tones become amber. All text stays >= 4.5:1. */
+    :root[data-theme="light"] {
+      --bg: #F4ECD8;
+      --ink: #2B2418;
+      --ink-2: #4A4032;
+      --muted: #716552;
+      --rule: #E2D6BA;
+      --accent: #874CA3;
+      --link: #2A721C;
+      --blue: #8A5A1E;
+      --red: #B83A30;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 14px/1.7 var(--mono); font-variant-ligatures: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    button { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+    button:hover, nav a:hover { color: var(--ink); }
+    :focus-visible { outline: 1px solid var(--link); outline-offset: 3px; }
+
+    .layout { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+      padding: 16px 0 8px; background: var(--bg); box-shadow: 0 1px 0 var(--rule);
+    }
+    .topbar h1 { font-size: 1rem; font-weight: 500; color: var(--link); margin: 0; }
+    .topbar .file { color: var(--muted); }
+    .topbar #themeToggle { margin-left: auto; }
+    nav { flex-basis: 100%; display: flex; gap: 0 16px; overflow-x: auto; scrollbar-width: none; }
+    nav a { flex-shrink: 0; text-decoration: none; }
+    nav a.active { color: var(--ink); }
+
+    /* Pixel puppy, copied from index.html: data-scene picks the props, data-mood="sleep" lies it down. */
+    .mark { align-self: center; }
+    .mark svg { display: block; width: 31px; height: 17px; shape-rendering: crispEdges; overflow: visible; }
+    .mark .w { fill: none; }
+    .mark .o, .mark .t, .mark .e { fill: var(--ink-2); }
+    .mark .c, .mark .r, .mark .b, .mark .n { fill: var(--link); }
+    .mark .g, .mark .s, .mark .z { fill: var(--muted); }
+    .mark .sc, .mark .asleep { display: none; }
+    .mark[data-scene="code"] .in-code,
+    .mark[data-scene="write"] .in-write,
+    .mark[data-scene="coffee"] .in-coffee,
+    .mark[data-scene="study"] .in-study,
+    .mark[data-scene="talk"] .in-talk {
+      display: inline;
+    }
+
+    .mark[data-scene="talk"] .dog {
+      transform: translate(4px, 0);
+    }
+
+    .mark[data-mood="sleep"] .awake {
+      display: none;
+    }
+
+    .mark[data-mood="sleep"] .asleep {
+      display: inline;
+    }
+
+    /* At rest only the eye blinks and the zzz drift; paws, tail and steam move for a
+       few seconds after a scene change (.lively) and while hovered. */
+    .mark .paw-b,
+    .mark .tail-b,
+    .mark .steam-b {
+      opacity: 0;
+    }
+
+    .mark .zz-a {
+      animation: frame-a 2.4s steps(1) infinite;
+    }
+
+    .mark .zz-b {
+      animation: frame-b 2.4s steps(1) infinite;
+    }
+
+    .mark .eye {
+      animation: blink 4s steps(1) infinite;
+    }
+
+    :is(.mark.lively, .mark:hover) :is(.paw-a, .tail-a, .steam-a) {
+      animation: frame-a 0.8s steps(1) infinite;
+    }
+
+    :is(.mark.lively, .mark:hover) :is(.paw-b, .tail-b, .steam-b) {
+      animation: frame-b 0.8s steps(1) infinite;
+    }
+
+    :is(.mark.lively, .mark:hover) :is(.tail-a, .tail-b) {
+      animation-duration: 0.5s;
+    }
+
+    :is(.mark.lively, .mark:hover) :is(.steam-a, .steam-b) {
+      animation-duration: 1.4s;
+    }
+
+    .mark:hover :is(.paw-a, .paw-b) {
+      animation-duration: 0.25s;
+    }
+
+    @keyframes frame-a {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes frame-b {
+      0% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes blink {
+      94% {
+        opacity: 0;
+      }
+    }
+
+    /* The program. The syntax is dim and the content is bright, so it reads as a CV first. */
+    section { margin: 40px 0; scroll-margin-top: 80px; }
+    h2 { font-size: inherit; font-weight: 400; margin: 0; }
+    h2::before { content: "%%  "; color: var(--muted); }
+    pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+    /* wrapped lines hang under their own indentation (--i spaces) */
+    .ln { display: block; padding-left: calc((var(--i) + 2) * 1ch); text-indent: calc((var(--i) + 2) * -1ch); }
+    .p, .c { color: var(--muted); }
+    .doc { color: var(--ink-2); }
+    .f { color: var(--accent); }
+    .k, .n { color: var(--red); }
+    .v { color: var(--blue); }
+
+    /* The toplevel: always at the bottom of the window. */
+    .toplevel { position: sticky; bottom: 0; background: var(--bg); box-shadow: 0 -1px 0 var(--rule); padding: 8px 0 16px; }
+    #log { max-height: 36vh; overflow-y: auto; }
+    #log pre + pre { margin-top: 4px; }
+    #log .err { color: var(--red); }
+    #log button { margin-right: 16px; }
+    .try { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .try button { flex-shrink: 0; }
+    .ask { display: flex; gap: 1ch; align-items: baseline; }
+    .ask label { color: var(--red); }
+    .ask input {
+      flex: 1; min-width: 0; padding: 4px 0; border: 0; outline: 0; background: none;
+      font: inherit; color: var(--ink); caret-color: var(--link);
+    }
+    .ask input::placeholder { color: var(--muted); opacity: 1; }
+
+    @media (max-width: 600px) {
+      .layout { padding: 0 16px; }
+      .topbar { padding-top: 12px; }
+      .topbar .file { display: none; }
+      .try { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .ask input { font-size: 16px; } /* below 16px iOS zooms the page on focus */
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .mark * { animation: none !important; }
+    }
+    @media print { .toplevel, nav, #themeToggle { display: none; } .topbar { position: static; } }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <header class="topbar">
+      <div class="mark" id="mark" role="img" aria-label="Pixel puppy at work" title="woof." data-scene="code">
+        <svg viewBox="0 0 26 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g class="awake">
+            <g class="sc in-code in-coffee">
+              <rect class="g" x="0" y="8" width="1" height="1" />
+              <rect class="g" x="1" y="9" width="1" height="1" />
+              <rect class="g" x="2" y="10" width="1" height="1" />
+              <rect class="g" x="3" y="11" width="1" height="1" />
+              <rect class="g" x="3" y="12" width="1" height="1" />
+              <rect class="g" x="3" y="13" width="6" height="1" />
+            </g>
+            <g class="sc in-write">
+              <rect class="o" x="1" y="8" width="4" height="1" />
+              <rect class="o" x="1" y="9" width="1" height="1" />
+              <rect class="w" x="2" y="9" width="2" height="1" />
+              <rect class="o" x="4" y="9" width="1" height="1" />
+              <rect class="o" x="0" y="10" width="6" height="1" />
+              <rect class="o" x="0" y="11" width="1" height="1" />
+              <rect class="g" x="1" y="11" width="5" height="1" />
+              <rect class="o" x="6" y="11" width="1" height="1" />
+              <rect class="o" x="0" y="12" width="1" height="1" />
+              <rect class="g" x="1" y="12" width="1" height="1" />
+              <rect class="e" x="2" y="12" width="1" height="1" />
+              <rect class="g" x="3" y="12" width="1" height="1" />
+              <rect class="e" x="4" y="12" width="1" height="1" />
+              <rect class="g" x="5" y="12" width="1" height="1" />
+              <rect class="o" x="6" y="12" width="1" height="1" />
+              <rect class="o" x="0" y="13" width="7" height="1" />
+            </g>
+            <g class="sc in-study">
+              <rect class="o" x="1" y="9" width="6" height="1" />
+              <rect class="o" x="0" y="10" width="1" height="1" />
+              <rect class="w" x="1" y="10" width="2" height="1" />
+              <rect class="o" x="3" y="10" width="1" height="1" />
+              <rect class="w" x="4" y="10" width="3" height="1" />
+              <rect class="o" x="7" y="10" width="1" height="1" />
+              <rect class="b" x="1" y="11" width="6" height="1" />
+              <rect class="r" x="1" y="12" width="6" height="1" />
+              <rect class="n" x="0" y="13" width="7" height="1" />
+            </g>
+            <g class="sc in-talk">
+              <rect class="o" x="0" y="2" width="6" height="1" />
+              <rect class="o" x="0" y="3" width="1" height="1" />
+              <rect class="c" x="1" y="3" width="4" height="1" />
+              <rect class="o" x="5" y="3" width="1" height="1" />
+              <rect class="o" x="0" y="4" width="1" height="1" />
+              <rect class="w" x="1" y="4" width="4" height="1" />
+              <rect class="o" x="5" y="4" width="1" height="1" />
+              <rect class="o" x="0" y="5" width="1" height="1" />
+              <rect class="w" x="1" y="5" width="1" height="1" />
+              <rect class="g" x="2" y="5" width="2" height="1" />
+              <rect class="w" x="4" y="5" width="1" height="1" />
+              <rect class="o" x="5" y="5" width="1" height="1" />
+              <rect class="o" x="0" y="6" width="1" height="1" />
+              <rect class="w" x="1" y="6" width="4" height="1" />
+              <rect class="o" x="5" y="6" width="1" height="1" />
+              <rect class="o" x="0" y="7" width="1" height="1" />
+              <rect class="w" x="1" y="7" width="1" height="1" />
+              <rect class="g" x="2" y="7" width="1" height="1" />
+              <rect class="w" x="3" y="7" width="2" height="1" />
+              <rect class="o" x="5" y="7" width="1" height="1" />
+              <rect class="o" x="0" y="8" width="6" height="1" />
+              <rect class="g" x="2" y="9" width="1" height="1" />
+              <rect class="g" x="1" y="10" width="1" height="1" />
+              <rect class="g" x="3" y="10" width="1" height="1" />
+              <rect class="g" x="0" y="11" width="1" height="1" />
+              <rect class="g" x="4" y="11" width="1" height="1" />
+            </g>
+            <g class="dog">
+              <g class="">
+                <rect class="o" x="8" y="2" width="6" height="1" />
+                <rect class="o" x="7" y="3" width="1" height="1" />
+                <rect class="t" x="8" y="3" width="2" height="1" />
+                <rect class="w" x="10" y="3" width="4" height="1" />
+                <rect class="o" x="14" y="3" width="2" height="1" />
+                <rect class="o" x="6" y="4" width="1" height="1" />
+                <rect class="t" x="7" y="4" width="2" height="1" />
+                <rect class="w" x="9" y="4" width="4" height="1" />
+                <rect class="o" x="13" y="4" width="1" height="1" />
+                <rect class="t" x="14" y="4" width="2" height="1" />
+                <rect class="o" x="16" y="4" width="1" height="1" />
+                <rect class="o" x="4" y="5" width="3" height="1" />
+                <rect class="t" x="7" y="5" width="2" height="1" />
+                <rect class="w" x="9" y="5" width="4" height="1" />
+                <rect class="o" x="13" y="5" width="1" height="1" />
+                <rect class="t" x="14" y="5" width="2" height="1" />
+                <rect class="o" x="16" y="5" width="1" height="1" />
+                <rect class="o" x="3" y="6" width="1" height="1" />
+                <rect class="w" x="4" y="6" width="9" height="1" />
+                <rect class="o" x="13" y="6" width="1" height="1" />
+                <rect class="t" x="14" y="6" width="2" height="1" />
+                <rect class="o" x="16" y="6" width="1" height="1" />
+                <rect class="o" x="4" y="7" width="4" height="1" />
+                <rect class="w" x="8" y="7" width="6" height="1" />
+                <rect class="o" x="14" y="7" width="2" height="1" />
+                <rect class="o" x="9" y="8" width="1" height="1" />
+                <rect class="c" x="10" y="8" width="4" height="1" />
+                <rect class="o" x="14" y="8" width="1" height="1" />
+                <rect class="o" x="8" y="9" width="1" height="1" />
+                <rect class="w" x="9" y="9" width="6" height="1" />
+                <rect class="o" x="15" y="9" width="1" height="1" />
+                <rect class="o" x="7" y="10" width="1" height="1" />
+                <rect class="w" x="8" y="10" width="4" height="1" />
+                <rect class="t" x="12" y="10" width="2" height="1" />
+                <rect class="w" x="14" y="10" width="2" height="1" />
+                <rect class="o" x="16" y="10" width="1" height="1" />
+                <rect class="t" x="11" y="11" width="3" height="1" />
+                <rect class="w" x="14" y="11" width="2" height="1" />
+                <rect class="o" x="16" y="11" width="1" height="1" />
+                <rect class="w" x="11" y="12" width="6" height="1" />
+                <rect class="o" x="17" y="12" width="2" height="1" />
+                <rect class="o" x="9" y="13" width="1" height="1" />
+                <rect class="w" x="10" y="13" width="2" height="1" />
+                <rect class="o" x="12" y="13" width="3" height="1" />
+                <rect class="w" x="15" y="13" width="3" height="1" />
+                <rect class="o" x="18" y="13" width="2" height="1" />
+                <rect class="o tail-a" x="21" y="10" width="1" height="1" />
+                <rect class="o tail-a" x="20" y="11" width="1" height="1" />
+                <rect class="o tail-a" x="19" y="12" width="1" height="1" />
+                <rect class="o tail-b" x="21" y="11" width="1" height="1" />
+                <rect class="o tail-b" x="19" y="12" width="2" height="1" />
+                <rect class="e eye" x="10" y="4" width="1" height="1" />
+              </g>
+              <g class="sc in-code in-coffee in-write">
+                <rect class="o paw-a" x="5" y="11" width="2" height="1" />
+                <rect class="w paw-a" x="7" y="11" width="4" height="1" />
+                <rect class="o paw-a" x="4" y="12" width="1" height="1" />
+                <rect class="w paw-a" x="5" y="12" width="2" height="1" />
+                <rect class="o paw-a" x="7" y="12" width="2" height="1" />
+                <rect class="w paw-a" x="9" y="12" width="2" height="1" />
+                <rect class="o paw-b" x="4" y="11" width="1" height="1" />
+                <rect class="w paw-b" x="5" y="11" width="2" height="1" />
+                <rect class="o paw-b" x="7" y="11" width="1" height="1" />
+                <rect class="w paw-b" x="8" y="11" width="3" height="1" />
+                <rect class="o paw-b" x="5" y="12" width="4" height="1" />
+                <rect class="w paw-b" x="9" y="12" width="2" height="1" />
+              </g>
+              <g class="sc in-study">
+                <rect class="o" x="5" y="11" width="2" height="1" />
+                <rect class="w" x="7" y="11" width="4" height="1" />
+                <rect class="o" x="4" y="12" width="1" height="1" />
+                <rect class="w" x="5" y="12" width="2" height="1" />
+                <rect class="o" x="7" y="12" width="2" height="1" />
+                <rect class="w" x="9" y="12" width="2" height="1" />
+              </g>
+              <g class="sc in-talk">
+                <rect class="o" x="6" y="11" width="1" height="1" />
+                <rect class="w" x="7" y="11" width="4" height="1" />
+                <rect class="o" x="7" y="12" width="1" height="1" />
+                <rect class="w" x="8" y="12" width="3" height="1" />
+                <rect class="o paw-a" x="3" y="9" width="4" height="1" />
+                <rect class="o paw-a" x="2" y="10" width="1" height="1" />
+                <rect class="w paw-a" x="3" y="10" width="5" height="1" />
+                <rect class="o paw-a" x="3" y="11" width="4" height="1" />
+                <rect class="o paw-b" x="3" y="10" width="4" height="1" />
+                <rect class="o paw-b" x="2" y="11" width="1" height="1" />
+                <rect class="w paw-b" x="3" y="11" width="5" height="1" />
+                <rect class="o paw-b" x="3" y="12" width="4" height="1" />
+              </g>
+              <g class="sc in-code">
+                <rect class="r" x="9" y="1" width="5" height="1" />
+                <rect class="r" x="8" y="2" width="1" height="1" />
+                <rect class="r" x="14" y="2" width="1" height="1" />
+                <rect class="r" x="15" y="3" width="1" height="1" />
+                <rect class="r" x="14" y="4" width="3" height="1" />
+                <rect class="r" x="14" y="5" width="3" height="1" />
+                <rect class="r" x="14" y="6" width="3" height="1" />
+              </g>
+              <g class="sc in-study">
+                <rect class="b" x="9" y="3" width="3" height="1" />
+                <rect class="b" x="9" y="4" width="1" height="1" />
+                <rect class="b" x="11" y="4" width="3" height="1" />
+                <rect class="b" x="9" y="5" width="3" height="1" />
+              </g>
+            </g>
+            <g class="sc in-coffee">
+              <rect class="n" x="22" y="11" width="3" height="1" />
+              <rect class="n" x="22" y="12" width="4" height="1" />
+              <rect class="n" x="22" y="13" width="3" height="1" />
+              <rect class="s steam-a" x="23" y="8" width="1" height="1" />
+              <rect class="s steam-a" x="22" y="9" width="1" height="1" />
+              <rect class="s steam-b" x="22" y="8" width="1" height="1" />
+              <rect class="s steam-b" x="23" y="9" width="1" height="1" />
+            </g>
+          </g>
+          <g class="asleep">
+            <rect class="o" x="5" y="7" width="7" height="1" />
+            <rect class="o" x="4" y="8" width="1" height="1" />
+            <rect class="t" x="5" y="8" width="2" height="1" />
+            <rect class="w" x="7" y="8" width="5" height="1" />
+            <rect class="o" x="12" y="8" width="1" height="1" />
+            <rect class="t" x="13" y="8" width="1" height="1" />
+            <rect class="o" x="14" y="8" width="1" height="1" />
+            <rect class="o" x="2" y="9" width="2" height="1" />
+            <rect class="t" x="4" y="9" width="2" height="1" />
+            <rect class="w" x="6" y="9" width="6" height="1" />
+            <rect class="o" x="12" y="9" width="1" height="1" />
+            <rect class="t" x="13" y="9" width="2" height="1" />
+            <rect class="o" x="15" y="9" width="9" height="1" />
+            <rect class="o" x="1" y="10" width="1" height="1" />
+            <rect class="w" x="2" y="10" width="10" height="1" />
+            <rect class="o" x="12" y="10" width="1" height="1" />
+            <rect class="t" x="13" y="10" width="2" height="1" />
+            <rect class="w" x="15" y="10" width="3" height="1" />
+            <rect class="t" x="18" y="10" width="3" height="1" />
+            <rect class="w" x="21" y="10" width="3" height="1" />
+            <rect class="o" x="24" y="10" width="1" height="1" />
+            <rect class="o" x="2" y="11" width="5" height="1" />
+            <rect class="w" x="7" y="11" width="6" height="1" />
+            <rect class="o" x="13" y="11" width="1" height="1" />
+            <rect class="c" x="14" y="11" width="1" height="1" />
+            <rect class="w" x="15" y="11" width="3" height="1" />
+            <rect class="t" x="18" y="11" width="3" height="1" />
+            <rect class="w" x="21" y="11" width="4" height="1" />
+            <rect class="o" x="25" y="11" width="1" height="1" />
+            <rect class="g" x="0" y="12" width="1" height="1" />
+            <rect class="o" x="3" y="12" width="1" height="1" />
+            <rect class="w" x="4" y="12" width="3" height="1" />
+            <rect class="o" x="7" y="12" width="2" height="1" />
+            <rect class="w" x="9" y="12" width="5" height="1" />
+            <rect class="c" x="14" y="12" width="1" height="1" />
+            <rect class="w" x="15" y="12" width="9" height="1" />
+            <rect class="o" x="24" y="12" width="2" height="1" />
+            <rect class="g" x="1" y="13" width="8" height="1" />
+            <rect class="o" x="9" y="13" width="16" height="1" />
+            <rect class="e" x="8" y="9" width="2" height="1" />
+            <rect class="z zz-a" x="15" y="3" width="3" height="1" />
+            <rect class="z zz-a" x="17" y="4" width="1" height="1" />
+            <rect class="z zz-a" x="16" y="5" width="1" height="1" />
+            <rect class="z zz-a" x="15" y="6" width="3" height="1" />
+            <rect class="z zz-b" x="19" y="0" width="3" height="1" />
+            <rect class="z zz-b" x="21" y="1" width="1" height="1" />
+            <rect class="z zz-b" x="20" y="2" width="1" height="1" />
+            <rect class="z zz-b" x="19" y="3" width="3" height="1" />
+          </g>
+        </svg>
+      </div>
+      <h1>Marco Perrotta</h1>
+      <span class="file">marco.pl</span>
+      <button type="button" id="themeToggle" aria-label="Toggle colour theme">[theme: night]</button>
+      <nav aria-label="Sections">
+        <a href="#about">about</a>
+        <a href="#publications">publication/4</a>
+        <a href="#talks">talk/5</a>
+        <a href="#experience">role/5</a>
+        <a href="#teaching">taught/5</a>
+        <a href="#grants">grant/4</a>
+        <a href="#education">degree/6</a>
+        <a href="#skills">skill/2</a>
+      </nav>
+    </header>
+
+    <!-- Every <pre> in <main> is real Prolog: the script below consults this text,
+         so the page is the database. Escape & and < as in any HTML. -->
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <pre>
+:- use_module(library(sole)).  % symbolic learning, made in Ferrara
+
+/*  I'm a student and researcher in Artificial Intelligence based in Ferrara. I work as a Research Assistant at ACLAI LAB, where I contribute to the development of open-source tools for symbolic learning and rule extraction from complex models, always looking for a balance between formal rigor and practical usefulness.
+
+    Outside of academic work I enjoy writing code for lighter, more personal projects.  */
+
+me('M. Perrotta').
+
+core(symbolic_machine_learning).
+core(interpretability).
+
+field(theory_of_computation).
+field(operations_research).
+field(modal_logic).
+
+interest(X) :- core(X).
+interest(X /\ Y) :- core(X), field(Y).  % above all, the places where they meet
+
+link(email, 'perrottamarco2011@gmail.com').
+link(github, 'https://github.com/Perro2110').
+link(linkedin, 'https://www.linkedin.com/in/marco-perrotta-b159b6244/').
+link(cv, 'CvEu.pdf').
+link(desktop, 'https://perro2110.github.io/my_desktop').
+link(coffee_break, 'CircusCharlie.html').</pre>
+      </section>
+
+      <section id="publications">
+        <h2>Publications</h2>
+        <pre>
+%   publication(Venue, Year, Title, Authors)
+%   Authors are listed in alphabetical order by last name, as is convention in the field.
+
+publication('ICAART 2027', 2027,
+    'Counterexample-Guided Certification-by-Retrain of Symbolic Ensembles',
+    ['M. Milella', 'A. Paparella', 'M. Perrotta', 'G. Sciavicco', 'M. Zavatteri']).
+
+publication('MDAI 2026', 2026,
+    'Structural Compression of Ensemble Models via Evolutionary Algorithms',
+    ['D. Guidoboni', 'M. Perrotta', 'G. Sciavicco']).
+
+publication('IWINAC 2026', 2026,
+    'Hybrid SAT-Based Decision Trees',
+    ['M. Perrotta', 'G. Sciavicco', 'S. Tenasini']).
+
+publication('OVERLAY 2024', 2024,
+    'Minimal Rules from Decision Forests: a Systematic Approach',
+    ['G. Pagliarini', 'A. Paradiso', 'M. Perrotta', 'G. Sciavicco']).
+
+presented_in_person('MDAI 2026').
+presented_in_person('IWINAC 2026').
+presented_in_person('OVERLAY 2024').
+
+pdf('OVERLAY 2024', 'https://overlay.uniud.it/workshop/2024/papers/paper14.pdf').
+
+coauthor(X) :- me(Me), publication(_, _, _, As), member(Me, As), member(X, As), X \= Me.
+coauthors(L) :- findall(X, coauthor(X), Xs), sort(Xs, L).</pre>
+      </section>
+
+      <section id="talks">
+        <h2>Talks and presentations</h2>
+        <pre>
+%   talk(Kind, Year, Title, Authors, Where)
+
+talk(talk, 2026,
+    'Symbolic post-hoc analysis with SolePostHoc.jl',
+    ['M. Perrotta'],
+    'JuliaCon Global, Johannes Gutenberg University Mainz, Germany').
+
+talk(poster, 2026,
+    'Learning with SOLE',
+    ['A. Paparella', 'M. Perrotta', 'R. Pasini'],
+    'JuliaCon Global, Johannes Gutenberg University Mainz, Germany').
+
+talk(lecture, 2026,
+    'Modern IA in Investigación Psicología Clínica, Salud y Estrés',
+    ['M. Milella', 'M. Perrotta', 'G. Sciavicco'],
+    'Facultad de Medicina, Universidad Católica de Murcia (UCAM)').
+
+talk(talk, 2025,
+    'Symbolic Learning and Rule Extraction with Sole.jl',
+    ['A. Paparella', 'M. Milella', 'M. Perrotta', 'R. Pasini'],
+    'JuliaCon Local Paris').
+
+video('Symbolic post-hoc analysis with SolePostHoc.jl',
+    'https://www.youtube.com/watch?v=0X4CCRRdN0I&amp;list=PLPHnI5tK4C10&amp;index=3').
+video('Symbolic Learning and Rule Extraction with Sole.jl',
+    'https://www.youtube.com/watch?v=JVHeIdVPK8Y').</pre>
+      </section>
+
+      <section id="experience">
+        <h2>Work experience</h2>
+        <pre>
+%   role(Title, Where, From, To, Work)
+
+role('Research Assistant', 'ACLAI LAB, Ferrara', 2024-07, now,
+    ['Research and development in artificial intelligence and machine learning',
+     'Contributing to the development of Sole.jl (an IML framework in Julia)']).
+
+role('IT and Telecommunications Technician', 'ITCARE S.R.L., Ferrara', 2022-07, 2022-10,
+    ['Managed and maintained network infrastructure',
+     'Provided technical support and help desk services',
+     'Designed and developed automations for business management',
+     'Created IT training courses']).
+
+role('IT Intern', 'ITCARE S.R.L., Ferrara', 2021-09, 2021-10,
+    ['Multi-language programming for business management',
+     'Database redesign with KeePass Password Safe',
+     'Developed automations for business management',
+     'Created teaching materials for IT courses']).</pre>
+      </section>
+
+      <section id="teaching">
+        <h2>Teaching</h2>
+        <pre>
+%   taught(Course, Where, From, To, Topics)
+%   Teaching Assistant: designed and ran tutoring sessions for students of the course.
+
+taught('Computer Architecture and Lab', 'University of Ferrara', 2026-03, 2026-06,
+    ['Binary representation of information, Boolean algebra, combinational and sequential logic, synthesis with Karnaugh maps, standard arithmetic components and the ALU',
+     'Von Neumann model, ISA and MIPS Assembly programming (including lab sessions), procedure calls, alignment and endianness',
+     'Integer and floating-point arithmetic (IEEE 754), datapath and control unit design, pipelining, hazard handling with forwarding and branch prediction',
+     'In-order and out-of-order architectures (reorder buffer, register renaming, exception handling), memory hierarchy: cache (direct-mapped and associative) and virtual memory']).</pre>
+      </section>
+
+      <section id="grants">
+        <h2>Grants</h2>
+        <pre>
+%   grant(Title, Where, Period, Work)
+
+grant('Post-graduate research and advanced training grant',
+    'Department of Mathematics and Computer Science, University of Ferrara',
+    upcoming(months(3)),
+    ['Study of innovative systems for symbolic machine learning applied to conversational automation',
+     'Design of information systems based on symbolic machine learning, developed in Julia']).
+
+grant('Post-graduate research and advanced training grant',
+    'University of Ferrara',
+    from_to(2025-09, 2026-02),
+    ['Designed, built and tested an intelligent warehouse management system for a chain of precious metal trading stores']).</pre>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <pre>
+%   degree(Title, Where, From, To, Grade, Link)
+
+degree('Master''s Degree in Artificial Intelligence, Data Science and Big Data (LM-18/LM-32)',
+    'University of Ferrara', 2025, now, in_progress,
+    'https://corsi.unife.it/lm-ia').
+
+degree('Bachelor''s Degree in Computer Science (L-31)',
+    'University of Ferrara', 2022, 2025, '110 cum laude',
+    'https://corsi.unife.it/informatica').
+
+degree('High School Diploma',
+    'IIS N. Copernico A. Carpeggiani, Ferrara', 2017, 2022, '100 cum laude',
+    'https://www.iiscopernico.edu.it/').
+
+%   summer_school(Name, Where, Year, Courses)
+
+summer_school('ESSLLI, European Summer School in Logic, Language and Information',
+    'Prague, Czech Republic', 2026,
+    ['Algebraic Automata Theory: A Rosetta Stone for Computer Scientists',
+     'Formal Verification of Multi-Agent Systems. Why, What, and Especially: How?',
+     'Reasoning in graph games: A modal logic study',
+     'Tableaux-based decision methods for modal, temporal, and epistemic logics']).
+
+current(X) :- role(X, _, _, now, _).
+current(X) :- degree(X, _, _, now, _, _).</pre>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <pre>
+language(italian, native).
+language(english, ['B1 listening, speaking, writing', 'B2 reading']).
+
+skills(favourite, ['Julia', 'Haskell', 'C', 'MIPS Assembly', 'Prolog']).
+skills(programming, ['C++', 'Java', 'Python', 'MATLAB', 'PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'LaTeX']).
+skills(framework, ['Laravel', 'Angular']).
+skills(other, ['Machine Learning', 'Interpretable ML', 'Symbolic Learning', 'Theory of Computation', 'Operations Research', 'Modal Logic', 'Database Design', 'Network Management']).
+
+skill(Kind, X) :- skills(Kind, Xs), member(X, Xs).</pre>
+      </section>
+    </main>
+
+    <form class="toplevel" id="toplevel">
+      <div id="log" role="log" aria-label="Answers"></div>
+      <div class="ask">
+        <label for="q" aria-label="Prolog query">?-</label>
+        <input id="q" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // ==== engine: a small Prolog. No DOM in this part. ====
+    // shortcut: no cut, if-then-else, assert or strings; add them if the page ever needs them.
+    const TOKEN = /(\s+)|(%[^\n]*|\/\*[^]*?\*\/)|('(?:[^'\\]|''|\\.)*')|(\d+(?:\.\d+)?)|([A-Z_]\w*)|(\p{Ll}[\p{L}\p{N}_]*)|(\\\+|[+\-*\/\\^<>=~:.?@#&$]+|[!;])|([()[\]{},|])/uy;
+    const KINDS = ['ws', 'comment', 'quoted', 'num', 'var', 'atom', 'sym', 'punct'];
+    function tokenize(text) {
+      const out = [];
+      TOKEN.lastIndex = 0;
+      while (TOKEN.lastIndex < text.length) {
+        const at = TOKEN.lastIndex, m = TOKEN.exec(text);
+        if (!m) throw new Error('Syntax error: unexpected ' + text.slice(at, at + 12));
+        out.push({ kind: KINDS[m.slice(1).findIndex(g => g !== undefined)], text: m[0] });
+      }
+      return out;
+    }
+
+    let varId = 0;
+    class Var { constructor(name) { this.name = name || '_G' + ++varId; } }
+    const S = (f, ...args) => ({ f, args });
+    const NIL = S('[]');
+    const list = (items, tail = NIL) => items.reduceRight((t, h) => S('[|]', h, t), tail);
+    const deref = t => { while (t instanceof Var && t.ref !== undefined) t = t.ref; return t; };
+    const key = t => t.f + '/' + t.args.length;
+
+    const INFIX = { ':-': [1200, 0, 0], ';': [1100, 0, 1], ',': [1000, 0, 1] }; // [priority, left may equal, right may equal]
+    for (const o of ['=', '\\=', '==', '\\==', 'is', '<', '>', '=<', '>=', '=:=', '=\\=']) INFIX[o] = [700, 0, 0];
+    for (const o of ['+', '-', '/\\', '\\/']) INFIX[o] = [500, 1, 0];
+    for (const o of ['*', '/', '//', 'mod']) INFIX[o] = [400, 1, 0];
+    const PREFIX = { ':-': 1200, '?-': 1200, '\\+': 900, '-': 200 };
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+    // Reads every clause in the text; each comes back with its named variables.
+    function parse(text) {
+      const toks = tokenize(text).filter(t => t.kind !== 'ws' && t.kind !== 'comment');
+      let i = 0, vars;
+      const is = s => toks[i] && toks[i].kind !== 'quoted' && toks[i].text === s;
+      const fail = what => { throw new Error('Syntax error: ' + what + (toks[i] ? ' before ' + toks[i].text : ' at end of query')); };
+      const eat = s => { if (!is(s)) fail('expected ' + s); i++; };
+      function args(close) {
+        const out = [term(999)];
+        while (is(',')) { i++; out.push(term(999)); }
+        if (close) eat(close);
+        return out;
+      }
+      function primary(max) {
+        const t = toks[i++];
+        if (!t || (t.kind === 'sym' && t.text === '.')) { i--; fail('expected a term'); }
+        if (t.kind === 'num') return [Number(t.text), 0];
+        if (t.kind === 'var') {
+          if (t.text === '_') return [new Var(), 0];
+          if (!vars.has(t.text)) vars.set(t.text, new Var(t.text));
+          return [vars.get(t.text), 0];
+        }
+        if (t.text === '(') { const x = term(1200); eat(')'); return [x, 0]; }
+        if (t.text === '[') {
+          if (is(']')) { i++; return [NIL, 0]; }
+          const items = args();
+          let tail = NIL;
+          if (is('|')) { i++; tail = term(999); }
+          eat(']');
+          return [list(items, tail), 0];
+        }
+        if (t.kind === 'punct') { i--; fail('expected a term'); }
+        const name = t.kind === 'quoted' ? t.text.slice(1, -1).replace(/''/g, "'").replace(/\\(.)/g, '$1') : t.text;
+        if (is('(') && t.kind !== 'sym') { i++; return [S(name, ...args(')')), 0]; }
+        if (t.kind !== 'quoted' && has(PREFIX, name)) {
+          if (name === '-' && toks[i] && toks[i].kind === 'num') return [-Number(toks[i++].text), 0];
+          const p = PREFIX[name];
+          return [S(name, term(name === '\\+' ? p : p - 1)), p];
+        }
+        return [S(name), 0];
+      }
+      function term(max) {
+        let [left, lp] = primary(max);
+        for (;;) {
+          const t = toks[i], op = t && t.kind !== 'quoted' && has(INFIX, t.text) && INFIX[t.text];
+          if (!op || op[0] > max || lp > op[0] - !op[1]) return left;
+          i++;
+          left = S(t.text, left, term(op[0] - !op[2]));
+          lp = op[0];
+        }
+      }
+      const out = [];
+      while (i < toks.length) {
+        vars = new Map();
+        const t = term(1200);
+        eat('.');
+        out.push({ term: t, vars });
+      }
+      return out;
+    }
+
+    // Writes a term the way the SWI-Prolog toplevel does.
+    function write(t, max = 1200) {
+      t = deref(t);
+      if (t instanceof Var) return t.name;
+      if (typeof t === 'number') return String(t);
+      const { f, args } = t;
+      if (f === '[|]' && args.length === 2) {
+        const items = [];
+        while (t.f === '[|]' && t.args.length === 2) { items.push(write(t.args[0], 999)); t = deref(t.args[1]); }
+        return '[' + items.join(', ') + (t.f === '[]' ? '' : '|' + write(t, 999)) + ']';
+      }
+      const atom = /^(\p{Ll}[\p{L}\p{N}_]*|[+\-*\/\\^<>=~:.?@#&$]+|\[\]|!|;)$/u.test(f)
+        ? f : "'" + f.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+      if (!args.length) return atom;
+      if (args.length === 2 && has(INFIX, f)) {
+        const [p, l, r] = INFIX[f];
+        const s = write(args[0], p - !l) + (f === ',' ? ', ' : /^\w/.test(f) ? ` ${f} ` : f) + write(args[1], p - !r);
+        return p > max ? `(${s})` : s;
+      }
+      if (args.length === 1 && has(PREFIX, f)) {
+        const s = write(args[0], f === '\\+' ? 900 : PREFIX[f] - 1);
+        return PREFIX[f] > max ? `(${f}${s})` : f + (/^[a-z_[]/i.test(s) ? '' : ' ') + s;
+      }
+      return atom + '(' + args.map(a => write(a, 999)).join(', ') + ')';
+    }
+
+    const db = new Map();
+    function consult(text) {
+      let n = 0;
+      for (const { term: t } of parse(text)) {
+        if (key(t) === ':-/1') continue; // directives are for show here
+        const [head, body] = key(t) === ':-/2' ? t.args : [t, S('true')];
+        if (!db.has(key(head))) db.set(key(head), []);
+        db.get(key(head)).push({ head, body });
+        n++;
+      }
+      return n;
+    }
+    consult('member(X, [X|_]). member(X, [_|T]) :- member(X, T). ' +
+      'append([], L, L). append([H|T], L, [H|R]) :- append(T, L, R).');
+
+    function copy(t, map) {
+      t = deref(t);
+      if (t instanceof Var) { if (!map.has(t)) map.set(t, new Var()); return map.get(t); }
+      return typeof t === 'number' || !t.args.length ? t : { f: t.f, args: t.args.map(a => copy(a, map)) };
+    }
+    function unify(a, b, trail) {
+      a = deref(a); b = deref(b);
+      if (a === b) return true;
+      if (a instanceof Var) { a.ref = b; trail.push(a); return true; }
+      if (b instanceof Var) { b.ref = a; trail.push(b); return true; }
+      return typeof a === 'object' && typeof b === 'object' && a.f === b.f &&
+        a.args.length === b.args.length && a.args.every((x, i) => unify(x, b.args[i], trail));
+    }
+    // Cheap look at each argument's functor, so a last matching clause leaves no choicepoint.
+    const mayMatch = (goal, head) => goal.args.every((a, i) => {
+      a = deref(a); const b = head.args[i];
+      return a instanceof Var || b instanceof Var ||
+        (typeof a === 'number' || typeof b === 'number' ? a === b : key(a) === key(b));
+    });
+
+    const unbound = () => { throw new Error('Arguments are not sufficiently instantiated'); };
+    function evaluate(t) {
+      t = deref(t);
+      if (typeof t === 'number') return t;
+      if (t instanceof Var) unbound();
+      const [a, b] = t.args.map(evaluate);
+      switch (key(t)) {
+        case '+/2': return a + b;
+        case '-/2': return a - b;
+        case '-/1': return -a;
+        case '*/2': return a * b;
+        case '//2': case '///2': case 'mod/2':
+          if (b === 0) throw new Error('Arithmetic: evaluation error: zero_divisor');
+          return t.f === '/' ? a / b : t.f === '//' ? Math.trunc(a / b) : ((a % b) + b) % b;
+      }
+      throw new Error(`Arithmetic: evaluable ${key(t)} does not exist`);
+    }
+    // Standard order: variables, numbers, atoms, compounds.
+    function compare(a, b) {
+      a = deref(a); b = deref(b);
+      if (a === b) return 0;
+      const rank = t => t instanceof Var ? 0 : typeof t === 'number' ? 1 : t.args.length ? 3 : 2;
+      const by = (x, y) => x < y ? -1 : x > y ? 1 : 0;
+      if (rank(a) !== rank(b)) return by(rank(a), rank(b));
+      if (rank(a) === 0) return by(a.name, b.name);
+      if (rank(a) === 1) return by(a, b);
+      return by(a.args.length, b.args.length) || by(a.f, b.f) ||
+        a.args.reduce((c, x, i) => c || compare(x, b.args[i]), 0);
+    }
+    function items(l) {
+      const out = [];
+      for (l = deref(l); !(l instanceof Var) && l.f === '[|]'; l = deref(l.args[1])) out.push(l.args[0]);
+      if (l instanceof Var) unbound();
+      if (l.f !== '[]') throw new Error(`Type error: \`list' expected, found \`${write(l)}'`);
+      return out;
+    }
+    const BUILTIN = {
+      'true/0': () => true,
+      'fail/0': () => false,
+      'false/0': () => false,
+      '=/2': ([a, b], u) => u(a, b),
+      '\\=/2': ([a, b]) => { const t = [], r = unify(a, b, t); t.forEach(v => { v.ref = undefined; }); return !r; },
+      '==/2': ([a, b]) => compare(a, b) === 0,
+      '\\==/2': ([a, b]) => compare(a, b) !== 0,
+      'is/2': ([a, b], u) => u(a, evaluate(b)),
+      '</2': ([a, b]) => evaluate(a) < evaluate(b),
+      '>/2': ([a, b]) => evaluate(a) > evaluate(b),
+      '=</2': ([a, b]) => evaluate(a) <= evaluate(b),
+      '>=/2': ([a, b]) => evaluate(a) >= evaluate(b),
+      '=:=/2': ([a, b]) => evaluate(a) === evaluate(b),
+      '=\\=/2': ([a, b]) => evaluate(a) !== evaluate(b),
+      '\\+/1': ([g]) => { for (const _ of solve(g)) return false; return true; },
+      'findall/3': ([x, g, l], u) => { const out = []; for (const _ of solve(g)) out.push(copy(x, new Map())); return u(l, list(out)); },
+      'length/2': ([l, n], u) => u(n, items(l).length),
+      'sort/2': ([l, s], u) => u(s, list(items(l).sort(compare).filter((x, i, a) => !i || compare(a[i - 1], x) !== 0))),
+    };
+
+    // Depth-first search with an explicit choicepoint stack. Yields once per solution:
+    // true while other choices are left. Bindings are undone when the generator ends.
+    let steps = 0;
+    function* solve(goal) {
+      const trail = [], alts = [];
+      const undo = n => { while (trail.length > n) trail.pop().ref = undefined; };
+      let goals = { g: goal, next: null };
+      function resolve(at, clauses, i) {
+        if (i + 1 < clauses.length) alts.push({ mark: trail.length, at, clauses, i: i + 1 });
+        const map = new Map(), c = clauses[i];
+        if (!c || !unify(at.g, copy(c.head, map), trail)) return false;
+        goals = { g: copy(c.body, map), next: at.next };
+        return true;
+      }
+      function step() {
+        if (++steps > 300000) throw new Error('Inference limit exceeded: this one may not end');
+        const at = goals, g = deref(at.g);
+        if (g instanceof Var) unbound();
+        if (typeof g === 'number') throw new Error(`Type error: \`callable' expected, found \`${g}'`);
+        const k = key(g);
+        if (k === ',/2') { goals = { g: g.args[0], next: { g: g.args[1], next: at.next } }; return true; }
+        if (k === ';/2') {
+          alts.push({ mark: trail.length, goals: { g: g.args[1], next: at.next } });
+          goals = { g: g.args[0], next: at.next };
+          return true;
+        }
+        if (has(BUILTIN, k)) { goals = at.next; return BUILTIN[k](g.args, (a, b) => unify(a, b, trail)); }
+        if (!db.has(k)) {
+          const near = [...db.keys()].filter(d => d.startsWith(g.f + '/'));
+          throw new Error(`Unknown procedure: ${k}` + (near.length ? `\n  However, there are definitions for: ${near.join(', ')}` : ''));
+        }
+        return resolve({ g, next: at.next }, db.get(k).filter(c => mayMatch(g, c.head)), 0);
+      }
+      try {
+        for (;;) {
+          let ok = false;
+          if (goals) ok = step(); else yield alts.length > 0;
+          while (!ok) {
+            const c = alts.pop();
+            if (!c) return;
+            undo(c.mark);
+            if (c.clauses) ok = resolve(c.at, c.clauses, c.i); else { goals = c.goals; ok = true; }
+          }
+        }
+      } finally { undo(0); }
+    }
+
+    // The bindings of one solution, as SWI prints them.
+    function answer(vars) {
+      const out = [];
+      for (const [name, v] of vars) {
+        if (name[0] === '_' || deref(v) === v) continue;
+        out.push(`${name} = ${write(v, 699)}`);
+      }
+      return out.join(',\n') || 'true';
+    }
+    // ==== end of engine ====
+
+    const $ = id => document.getElementById(id);
+    const pup = $('mark'), log = $('log'), input = $('q');
+
+    // ---- Painter: the one highlighter, for the program and for the answers ----
+    const URLISH = /^(https?:\/\/\S+|[\w.]+\.(html|pdf))$/, MAIL = /^[\w.]+@[\w.]+$/;
+    function paint(pre, text) {
+      let line, start = true;
+      const newLine = () => { line = document.createElement('span'); line.className = 'ln'; pre.append(line); };
+      const put = (cls, s) => s.split('\n').forEach((part, i) => {
+        if (i) { line.append('\n'); newLine(); }
+        if (!part) return;
+        if (!line.textContent) line.style.setProperty('--i', part.match(/^ */)[0].length);
+        else if (!line.textContent.trim()) line.style.setProperty('--i', line.textContent.length);
+        const el = document.createElement(cls === 'a' ? 'a' : 'span');
+        if (cls === 'a') {
+          el.href = MAIL.test(part) ? 'mailto:' + part : part;
+          if (/^http/.test(part)) { el.target = '_blank'; el.rel = 'noopener'; }
+        } else if (cls) el.className = cls;
+        el.textContent = part;
+        line.append(el);
+      });
+      pre.textContent = '';
+      newLine();
+      line.style.setProperty('--i', 0);
+      for (const { kind, text: s } of tokenize(text)) {
+        if (kind === 'ws') { put('', s); continue; }
+        if (kind === 'comment') { put(s[1] === '*' ? 'doc' : 'c', s); continue; }
+        if (kind === 'quoted') {
+          const inner = s.slice(1, -1);
+          put('p', "'"); put(URLISH.test(inner) || MAIL.test(inner) ? 'a' : '', inner); put('p', "'");
+        } else put({ num: 'n', var: 'v', sym: s === '.' ? 'p' : 'k', punct: 'p', atom: start ? 'f' : '' }[kind], s);
+        start = kind === 'sym' && s === '.';
+      }
+    }
+
+    let clauses = 0;
+    document.querySelectorAll('main pre').forEach(pre => {
+      const text = pre.textContent;
+      clauses += consult(text);
+      paint(pre, text);
+    });
+
+    // ---- Toplevel ----
+    let run = null; // the query waiting for ; or Enter
+    let livelyTimer, napTimer;
+    function mood(ok) { // the puppy types while it proves things, and lies down on false
+      pup.dataset.mood = ok ? 'awake' : 'sleep';
+      pup.classList.toggle('lively', ok);
+      clearTimeout(livelyTimer);
+      livelyTimer = setTimeout(() => pup.classList.remove('lively'), 4000);
+    }
+    function print(text, cls) {
+      const pre = document.createElement('pre');
+      if (cls) { pre.className = cls; pre.textContent = text; } else paint(pre, text);
+      log.append(pre);
+      log.scrollTop = log.scrollHeight;
+      return pre;
+    }
+    function button(label, action) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.addEventListener('click', action);
+      return b;
+    }
+    function next() {
+      const { gen, vars, more } = run;
+      if (more) more.remove();
+      steps = 0;
+      try {
+        const { value: open, done } = gen.next();
+        if (done) { run = null; print('false.'); mood(false); }
+        else {
+          print(answer(vars) + (open ? ' ;' : '.'));
+          mood(true);
+          if (open) {
+            run.more = document.createElement('div');
+            run.more.append(button('[; next]', next), button('[. stop]', stop));
+            log.append(run.more);
+          } else { gen.return(); run = null; }
+        }
+      } catch (e) {
+        run = null;
+        print((e instanceof RangeError ? 'Stack limit exceeded' : e.message).replace(/^/, 'ERROR: '), 'err');
+        mood(false);
+      }
+      input.placeholder = run ? '; for the next answer, Enter to stop' : '';
+      log.scrollTop = log.scrollHeight;
+      if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+    }
+    function stop() {
+      if (!run) return;
+      run.gen.return();
+      if (run.more) run.more.remove();
+      run = null;
+      input.placeholder = '';
+    }
+    function ask(text) {
+      stop();
+      text = text.trim().replace(/^\?-\s*/, '');
+      if (!text) return;
+      if (!/\.$/.test(text)) text += '.';
+      try { print('?- ' + text); } catch (e) { print('?- ' + text, 'echo'); }
+      try {
+        const [q, extra] = parse(text);
+        if (extra) throw new Error('Syntax error: one query at a time');
+        if (q.term instanceof Var) { // what SWI-Prolog answers to a bare variable
+          print('% ... 1,000,000 ............ 10,000,000 years later\n%\n%       >> 42 << (last release gives the question)');
+          return;
+        }
+        if (key(q.term) === 'halt/0') { print('% the puppy goes to sleep'); mood(false); return; }
+        run = { gen: solve(q.term), vars: q.vars };
+      } catch (e) { print('ERROR: ' + e.message, 'err'); mood(false); return; }
+      next();
+    }
+    $('toplevel').addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
+    input.addEventListener('keydown', e => {
+      if (!run || input.value || (e.key !== ';' && e.key !== ' ')) return;
+      e.preventDefault();
+      next();
+    });
+
+    print(`% marco.pl compiled, ${clauses} clauses. Ask it something:`);
+    const examples = document.createElement('div');
+    examples.className = 'try';
+    ['interest(X).', 'coauthors(L).', 'current(X).', 'publication(V, Y, T, _), Y >= 2026.', 'skill(favourite, X).', 'link(coffee_break, X).']
+      .forEach(q => examples.append(button(q, () => ask(q))));
+    log.append(examples);
+
+    // ---- Section in view: lit link and puppy scene ----
+    const SCENE = { about: 'code', publications: 'write', talks: 'talk', experience: 'coffee', teaching: 'talk', grants: 'write', education: 'study', skills: 'code' };
+    const links = [...document.querySelectorAll('nav a')], bar = document.querySelector('.topbar');
+    let activeId;
+    function markActive() {
+      const line = bar.getBoundingClientRect().bottom + 24;
+      const secs = links.map(a => document.querySelector(a.hash));
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const { id } = atEnd ? secs[secs.length - 1] : secs.filter(s => s.getBoundingClientRect().top <= line).pop() || secs[0];
+      if (id === activeId) return;
+      activeId = id;
+      pup.dataset.scene = SCENE[id];
+      links.forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+      const lit = links.find(a => a.hash === '#' + id);
+      lit.parentElement.scrollTo({ left: lit.offsetLeft - lit.parentElement.offsetLeft - 16 });
+    }
+    addEventListener('scroll', markActive, { passive: true });
+    addEventListener('resize', markActive);
+    markActive();
+
+    // ---- The puppy naps when nothing happens ----
+    function wake() {
+      pup.dataset.mood = 'awake';
+      clearTimeout(napTimer);
+      napTimer = setTimeout(() => { pup.dataset.mood = 'sleep'; }, 25000);
+    }
+    ['scroll', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, wake, { passive: true }));
+    wake();
+
+    // ---- Theme, shared with the main page ----
+    let mode = 'night';
+    try { if (localStorage.getItem('theme') === 'light') mode = 'light'; } catch (e) { }
+    function applyTheme() {
+      document.documentElement.toggleAttribute('data-theme', false);
+      if (mode === 'light') document.documentElement.dataset.theme = 'light';
+      $('themeToggle').textContent = `[theme: ${mode}]`;
+    }
+    applyTheme();
+    $('themeToggle').addEventListener('click', () => {
+      mode = mode === 'light' ? 'night' : 'light';
+      applyTheme();
+      try { localStorage.setItem('theme', mode); } catch (e) { }
+    });
+  </script>
+</body>
+
+</html>
