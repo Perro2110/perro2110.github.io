@@ -48,8 +48,8 @@ a:hover, button:hover, [aria-current] { color: var(--ink); }
 .topbar .name { font-size: 1rem; font-weight: 500; }
 .topbar nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 12px; }
 nav a { white-space: nowrap; }
-nav a::before, button::before { content: "["; }
-nav a::after, button::after { content: "]"; }
+nav a::before, dialog a::before, button::before { content: "["; }
+nav a::after, dialog a::after, button::after { content: "]"; }
 #themeToggle { margin-left: auto; }
 
 h2 { font-size: inherit; font-weight: 400; margin: 0 0 16px; }
@@ -81,24 +81,26 @@ button.spine:hover::after { content: ""; }
 button.spine:is(:hover, :focus-visible) { transform: translateY(-10px); background-color: var(--c); color: var(--bg); }
 .by { color: var(--muted); }
 
-dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid var(--muted); background: var(--bg); color: var(--ink); }
+dialog { width: min(480px, calc(100% - 32px)); padding: 0; border: 1px solid var(--muted); background: var(--bg); color: var(--ink); }
 dialog::backdrop { background: var(--bg); opacity: .8; }
-dialog form { display: flex; gap: 24px; align-items: flex-end; padding: 24px; }
-dialog .spine { flex: none; }
+dialog form { display: flex; gap: 24px; align-items: flex-start; padding: 24px; }
+.pic { flex: none; }
 dialog p { margin: 0 0 8px; }
-dialog button { margin-top: 16px; }
+dialog a, dialog button { display: inline-block; margin: 8px 12px 0 0; }
+dialog [hidden] { display: none; }
 
 /* ---- Music: a sleeve in pixels, the record slides out ---- */
 .records { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-bottom: 40px; font-size: 13px; line-height: 1.5; }
-.records a { display: block; color: var(--ink); }
+.records button { display: block; width: 100%; color: var(--ink); text-align: left; }
+.records button::before, .records button::after { content: none; }
 .cover { position: relative; display: block; width: 76px; aspect-ratio: 1; margin-bottom: 8px; }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sleeve { background: var(--bg); border: 1px solid var(--c); padding: 10%; shape-rendering: crispEdges; }
 .disc { transform: translateX(16%); transition: transform .4s ease; fill: none; stroke: var(--muted); stroke-width: .5; }
 .disc .label { fill: var(--c); stroke: none; }
 .disc .shine { stroke: var(--ink-2); }
-.records a:is(:hover, :focus-visible) .disc { transform: translateX(26%) rotate(300deg); transition-duration: 1.6s; }
-.records a:is(:hover, :focus-visible) .t { color: var(--c); }
+.records button:is(:hover, :focus-visible) .disc { transform: translateX(26%) rotate(300deg); transition-duration: 1.6s; }
+.records button:is(:hover, :focus-visible) .t { color: var(--c); }
 .sleeve .o { fill: var(--ink-2); } .sleeve .m { fill: var(--muted); } .sleeve .r { fill: var(--red); }
 .sleeve .g { fill: var(--link); } .sleeve .b { fill: var(--blue); } .sleeve .a { fill: var(--accent); }
 .records .t, .album { display: block; }
@@ -116,13 +118,13 @@ dialog button { margin-top: 16px; }
 .left, .right { transform-origin: 15px 30px; transition: transform .2s ease; }
 .left { transform: rotate(-11deg); }
 .right { transform: rotate(11deg); }
-.records a:is(:hover, :focus-visible) .left { transform: rotate(-20deg); }
-.records a:is(:hover, :focus-visible) .right { transform: rotate(20deg); }
-.records a:is(:hover, :focus-visible) .pawn { animation: walk 1.6s steps(5) infinite; }
-.records a:is(:hover, :focus-visible) .screen { stroke: var(--c); }
-.records a:is(:hover, :focus-visible) .keys .key { animation: frame-a .5s steps(1) infinite; }
-.records a:is(:hover, :focus-visible) .keys .key + .key { animation-name: frame-b; }
-.records a:is(:hover, :focus-visible) .holes { animation: reel .4s linear infinite; }
+.records button:is(:hover, :focus-visible) .left { transform: rotate(-20deg); }
+.records button:is(:hover, :focus-visible) .right { transform: rotate(20deg); }
+.records button:is(:hover, :focus-visible) .pawn { animation: walk 1.6s steps(5) infinite; }
+.records button:is(:hover, :focus-visible) .screen { stroke: var(--c); }
+.records button:is(:hover, :focus-visible) .keys .key { animation: frame-a .5s steps(1) infinite; }
+.records button:is(:hover, :focus-visible) .keys .key + .key { animation-name: frame-b; }
+.records button:is(:hover, :focus-visible) .holes { animation: reel .4s linear infinite; }
 .album { color: var(--muted); }
 
 /* Pixel puppy, one still scene per page */
