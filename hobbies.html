@@ -11,8 +11,215 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shelf.css">
-  <script src="shelf.js"></script>
+  <style>
+/* Colours are the same as in index.html. */
+:root {
+  --bg: #0F0F23;
+  --ink: #E4E4EC;
+  --ink-2: #C2C2CE;
+  --muted: #8A8AA6;
+  --rule: #262646;
+  --accent: #AA79C1;
+  --link: #60AD51;
+  --blue: #6682DF;
+  --red: #D5635C;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
+}
+
+/* Light is warm paper, like a night-shift screen: no cold blue in the
+   surfaces, and the blue tones become amber. All text stays >= 4.5:1. */
+:root[data-theme="light"] {
+  --bg: #F4ECD8;
+  --ink: #2B2418;
+  --ink-2: #4A4032;
+  --muted: #716552;
+  --rule: #E2D6BA;
+  --accent: #874CA3;
+  --link: #2A721C;
+  --blue: #8A5A1E;
+  --red: #B83A30;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.7 var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+a, button { color: var(--link); text-decoration: none; }
+button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a:hover, button:hover, [aria-current] { color: var(--ink); }
+:focus-visible { outline: 1px solid var(--link); outline-offset: 3px; }
+
+.layout { max-width: 880px; margin: 0 auto; padding: 0 24px 64px; }
+.topbar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  padding: 16px 0 8px; background: var(--bg); box-shadow: 0 1px 0 var(--rule);
+}
+.topbar .name { font-size: 1rem; font-weight: 500; }
+.topbar nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 12px; }
+nav a { white-space: nowrap; }
+nav a::before, dialog a::before, button::before { content: "["; }
+nav a::after, dialog a::after, button::after { content: "]"; }
+#themeToggle { margin-left: auto; }
+
+h2 { font-size: inherit; font-weight: 400; margin: 0 0 16px; }
+h2::before { content: "--- "; }
+h2::after { content: " ---"; }
+main { margin-top: 40px; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+.red { --c: var(--red); } .green { --c: var(--link); } .blue { --c: var(--blue); } .purple { --c: var(--accent); }
+
+/* ---- Books: spines on a shelf, --w is the thickness and --h the height ---- */
+.shelves { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; margin-bottom: 40px; }
+.shelf { display: flex; align-items: flex-end; gap: 2px; height: 212px; border-bottom: 2px solid var(--muted); }
+.spine {
+  --k: 1;
+  width: calc(var(--w) * var(--k) * 1px); height: calc(var(--h) * .92px);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--c); color: var(--c);
+  background: linear-gradient(var(--c), var(--c)) 0 8px / 100% 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 calc(100% - 8px) / 100% 1px no-repeat;
+  transition: transform .15s ease;
+}
+.spine span { writing-mode: vertical-rl; white-space: nowrap; font-size: 11px; line-height: 1; }
+.spine [lang="it"] { transform: rotate(180deg); } /* Italian spines read bottom to top */
+button.spine { padding: 0; position: relative; }
+button.spine::before { content: none; }
+/* keeps the pointer on the book when it lifts */
+button.spine::after { content: none; position: absolute; inset: 0 0 -10px; }
+button.spine:hover::after { content: ""; }
+button.spine:is(:hover, :focus-visible) { transform: translateY(-10px); background-color: var(--c); color: var(--bg); }
+.by { color: var(--muted); }
+
+dialog { width: min(480px, calc(100% - 32px)); padding: 0; border: 1px solid var(--muted); background: var(--bg); color: var(--ink); }
+dialog::backdrop { background: var(--bg); opacity: .8; }
+dialog form { display: flex; gap: 24px; align-items: flex-start; padding: 24px; }
+.pic { flex: none; }
+dialog p { margin: 0 0 8px; }
+dialog a, dialog button { display: inline-block; margin: 8px 12px 0 0; }
+dialog [hidden] { display: none; }
+
+/* ---- Music: a sleeve in pixels, the record slides out ---- */
+.records { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-bottom: 40px; font-size: 13px; line-height: 1.5; }
+.records button { display: block; width: 100%; color: var(--ink); text-align: left; }
+.records button::before, .records button::after { content: none; }
+.cover { position: relative; display: block; width: 76px; aspect-ratio: 1; margin-bottom: 8px; }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sleeve { background: var(--bg); border: 1px solid var(--c); padding: 10%; shape-rendering: crispEdges; }
+.disc { transform: translateX(16%); transition: transform .4s ease; fill: none; stroke: var(--muted); stroke-width: .5; }
+.disc .label { fill: var(--c); stroke: none; }
+.disc .shine { stroke: var(--ink-2); }
+.records button:is(:hover, :focus-visible) .disc { transform: translateX(26%) rotate(300deg); transition-duration: 1.6s; }
+.records button:is(:hover, :focus-visible) .t { color: var(--c); }
+.sleeve .o { fill: var(--ink-2); } .sleeve .m { fill: var(--muted); } .sleeve .r { fill: var(--red); }
+.sleeve .g { fill: var(--link); } .sleeve .b { fill: var(--blue); } .sleeve .a { fill: var(--accent); }
+.records .t, .album { display: block; }
+
+/* ---- TV sets, film strips, consoles, boards and cards ---- */
+.still { display: block; margin-bottom: 8px; }
+.still svg { display: block; height: 80px; shape-rendering: crispEdges; }
+.still .o { fill: var(--ink-2); } .still .m { fill: var(--muted); } .still .r { fill: var(--red); }
+.still .g { fill: var(--link); } .still .b { fill: var(--blue); } .still .a { fill: var(--accent); }
+.still .box, .screen { fill: none; stroke: var(--c); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.screen { stroke: var(--rule); }
+.still .key { fill: var(--c); }
+.still .card { fill: var(--bg); stroke: var(--c); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cards { overflow: visible; }
+.left, .right { transform-origin: 15px 30px; transition: transform .2s ease; }
+.left { transform: rotate(-11deg); }
+.right { transform: rotate(11deg); }
+.records button:is(:hover, :focus-visible) .left { transform: rotate(-20deg); }
+.records button:is(:hover, :focus-visible) .right { transform: rotate(20deg); }
+.records button:is(:hover, :focus-visible) .pawn { animation: walk 1.6s steps(5) infinite; }
+.records button:is(:hover, :focus-visible) .screen { stroke: var(--c); }
+.records button:is(:hover, :focus-visible) .keys .key { animation: frame-a .5s steps(1) infinite; }
+.records button:is(:hover, :focus-visible) .keys .key + .key { animation-name: frame-b; }
+.records button:is(:hover, :focus-visible) .holes { animation: reel .4s linear infinite; }
+.album { color: var(--muted); }
+
+/* Pixel puppy, one still scene per page */
+.mark { align-self: center; }
+.mark svg { display: block; width: 31px; height: 17px; shape-rendering: crispEdges; overflow: visible; }
+.mark .w { fill: none; }
+.mark .o, .mark .t, .mark .e { fill: var(--ink-2); }
+.mark .r, .mark .b, .mark .n, .mark .c { fill: var(--link); }
+.mark .paw-b, .mark .tail-b { opacity: 0; }
+.mark .zz-a { animation: frame-a 2.4s steps(1) infinite; }
+.mark .zz-b { animation: frame-b 2.4s steps(1) infinite; }
+.mark .eye { animation: blink 4s steps(1) infinite; }
+.mark:hover :is(.paw-a, .tail-a) { animation: frame-a 0.5s steps(1) infinite; }
+.mark:hover :is(.paw-b, .tail-b) { animation: frame-b 0.5s steps(1) infinite; }
+
+@keyframes frame-a {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes frame-b {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes reel {
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes walk {
+  to {
+    transform: translateX(20px);
+  }
+}
+
+@keyframes blink {
+  94% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) { .shelves { grid-template-columns: 1fr; } .records { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) {
+  .layout { padding: 0 16px 48px; }
+  .topbar { padding-top: 12px; }
+  .spine { --k: .85; }
+  .records { gap: 24px 12px; }
+}
+@media (max-width: 350px) { .spine { --k: .72; } }
+@media (prefers-reduced-motion: reduce) { .mark *, .holes, .key, .pawn { animation: none !important; } .spine, .disc, .left, .right { transition: none; } }
+@media print { .topbar { position: static; } nav, #themeToggle { display: none !important; } }
+  </style>
+  <script>
+// Night/light theme, shared with index.html through localStorage. Loaded in <head>
+// so a light page never flashes dark.
+let mode = 'night';
+try { if (localStorage.getItem('theme') === 'light') mode = 'light'; } catch (e) { }
+function applyTheme() {
+  if (mode === 'light') document.documentElement.dataset.theme = 'light';
+  else delete document.documentElement.dataset.theme;
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = 'theme: ' + mode;
+}
+applyTheme();
+document.addEventListener('DOMContentLoaded', () => {
+  applyTheme();
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    mode = mode === 'light' ? 'night' : 'light';
+    applyTheme();
+    try { localStorage.setItem('theme', mode); } catch (e) { }
+  });
+});
+  </script>
 </head>
 
 <body>
