@@ -1,0 +1,145 @@
+/* Shared by books.html and music.html. Colours are the same as in index.html. */
+:root {
+  --bg: #0F0F23;
+  --ink: #E4E4EC;
+  --ink-2: #C2C2CE;
+  --muted: #8A8AA6;
+  --rule: #262646;
+  --accent: #AA79C1;
+  --link: #60AD51;
+  --blue: #6682DF;
+  --red: #D5635C;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
+}
+
+/* Light is warm paper, like a night-shift screen: no cold blue in the
+   surfaces, and the blue tones become amber. All text stays >= 4.5:1. */
+:root[data-theme="light"] {
+  --bg: #F4ECD8;
+  --ink: #2B2418;
+  --ink-2: #4A4032;
+  --muted: #716552;
+  --rule: #E2D6BA;
+  --accent: #874CA3;
+  --link: #2A721C;
+  --blue: #8A5A1E;
+  --red: #B83A30;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.7 var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+a, button { color: var(--link); text-decoration: none; }
+button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a:hover, button:hover, [aria-current] { color: var(--ink); }
+:focus-visible { outline: 1px solid var(--link); outline-offset: 3px; }
+
+.layout { max-width: 880px; margin: 0 auto; padding: 0 24px 64px; }
+.topbar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  padding: 16px 0 8px; background: var(--bg); box-shadow: 0 1px 0 var(--rule);
+}
+.topbar .name { font-size: 1rem; font-weight: 500; }
+.topbar nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 12px; }
+nav a { white-space: nowrap; }
+nav a::before, button::before { content: "["; }
+nav a::after, button::after { content: "]"; }
+#themeToggle { margin-left: auto; }
+
+h1, h2 { font-size: inherit; font-weight: 400; margin: 0 0 16px; }
+h1::before, h2::before { content: "--- "; }
+h1::after, h2::after { content: " ---"; }
+main { margin-top: 40px; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+.red { --c: var(--red); } .green { --c: var(--link); } .blue { --c: var(--blue); } .purple { --c: var(--accent); }
+
+/* ---- Books: spines on a shelf, --w is the thickness and --h the height ---- */
+.shelves { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px; }
+.shelf { display: flex; align-items: flex-end; gap: 2px; height: 232px; border-bottom: 2px solid var(--muted); margin-bottom: 24px; }
+.spine {
+  --k: 1;
+  width: calc(var(--w) * var(--k) * 1px); height: calc(var(--h) * 1px);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--c); color: var(--c);
+  background: linear-gradient(var(--c), var(--c)) 0 8px / 100% 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 calc(100% - 8px) / 100% 1px no-repeat;
+  transition: transform .15s ease;
+}
+.spine span { writing-mode: vertical-rl; white-space: nowrap; font-size: 12px; line-height: 1; }
+.spine [lang="it"] { transform: rotate(180deg); } /* Italian spines read bottom to top */
+/* keeps the pointer on the book when it lifts */
+.spine { position: relative; }
+.spine.on::after { content: ""; position: absolute; inset: 0 0 -10px; }
+a.spine.on { transform: translateY(-10px); background-color: var(--c); color: var(--bg); }
+.titles li { padding: 4px 0 4px 12px; border-left: 2px solid transparent; scroll-margin-top: 112px; }
+.titles li.on { border-color: var(--c); }
+.titles li.on .t { color: var(--c); }
+.by { color: var(--muted); }
+
+/* ---- Music: a sleeve in pixels, the record slides out ---- */
+.hint { margin: 0 0 32px; color: var(--muted); }
+.records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; margin-bottom: 48px; }
+.records a { display: block; color: var(--ink); }
+.cover { position: relative; display: block; width: 78%; max-width: 208px; aspect-ratio: 1; margin-bottom: 12px; }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sleeve { background: var(--bg); border: 1px solid var(--c); padding: 10%; shape-rendering: crispEdges; }
+.disc { transform: translateX(16%); transition: transform .4s ease; fill: none; stroke: var(--muted); stroke-width: .5; }
+.disc .label { fill: var(--c); stroke: none; }
+.disc .shine { stroke: var(--ink-2); }
+.records a:is(:hover, :focus-visible) .disc { transform: translateX(26%) rotate(300deg); transition-duration: 1.6s; }
+.records a:is(:hover, :focus-visible) .t { color: var(--c); }
+.sleeve .o { fill: var(--ink-2); } .sleeve .m { fill: var(--muted); } .sleeve .r { fill: var(--red); }
+.sleeve .g { fill: var(--link); } .sleeve .b { fill: var(--blue); } .sleeve .a { fill: var(--accent); }
+.records .t, .album { display: block; }
+.album { color: var(--muted); }
+
+/* Pixel puppy, one still scene per page */
+.mark { align-self: center; }
+.mark svg { display: block; width: 31px; height: 17px; shape-rendering: crispEdges; overflow: visible; }
+.mark .w { fill: none; }
+.mark .o, .mark .t, .mark .e { fill: var(--ink-2); }
+.mark .r, .mark .b, .mark .n, .mark .c { fill: var(--link); }
+.mark .paw-b, .mark .tail-b { opacity: 0; }
+.mark .zz-a { animation: frame-a 2.4s steps(1) infinite; }
+.mark .zz-b { animation: frame-b 2.4s steps(1) infinite; }
+.mark .eye { animation: blink 4s steps(1) infinite; }
+.mark:hover :is(.paw-a, .tail-a) { animation: frame-a 0.5s steps(1) infinite; }
+.mark:hover :is(.paw-b, .tail-b) { animation: frame-b 0.5s steps(1) infinite; }
+
+@keyframes frame-a {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes frame-b {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  94% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) { .shelves { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .layout { padding: 0 16px 48px; }
+  .topbar { padding-top: 12px; }
+  .spine { --k: .85; }
+  .records { gap: 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .mark * { animation: none !important; } .spine, .disc { transition: none; } }
+@media print { .topbar { position: static; } nav, #themeToggle { display: none !important; } }
