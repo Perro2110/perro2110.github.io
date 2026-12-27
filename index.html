@@ -50,29 +50,31 @@
       color-scheme: dark;
     }
 
+    /* Light is warm paper, like a night-shift screen: no cold blue in the
+       surfaces, and the blue tones become amber. All text stays >= 4.5:1. */
     :root[data-theme="light"] {
-      --bg: #F6F6F3;
-      --surface: #FFFFFF;
-      --ink: #15151A;
-      --ink-2: #3A3A44;
-      --muted: #6E6E7A;
-      --rule: #E3E3E0;
-      --grid: rgba(21, 21, 26, 0.045);
-      --accent: #9558B2;
-      --accent-soft: rgba(149, 88, 178, 0.09);
-      --link: #2F8020;
-      --blue: #4063D8;
-      --green: #2F8020;
-      --red: #CB3C33;
-      --code-bg: #FBFBF9;
-      --dog-fur: #FFFFFF;
-      --dog-spot: #1E1E26;
-      --dog-line: #2B2B33;
-      --hl-k: #9558B2;
-      --hl-t: #4063D8;
-      --hl-s: #2F8020;
-      --hl-n: #CB3C33;
-      --hl-c: #8E8E98;
+      --bg: #F4ECD8;
+      --surface: #FAF4E4;
+      --ink: #2B2418;
+      --ink-2: #4A4032;
+      --muted: #716552;
+      --rule: #E2D6BA;
+      --grid: rgba(43, 36, 24, 0.05);
+      --accent: #874CA3;
+      --accent-soft: rgba(135, 76, 163, 0.10);
+      --link: #2A721C;
+      --blue: #8A5A1E;
+      --green: #2A721C;
+      --red: #B83A30;
+      --code-bg: #F7F0DE;
+      --dog-fur: #FAF4E4;
+      --dog-spot: #2B2418;
+      --dog-line: #3A3024;
+      --hl-k: #874CA3;
+      --hl-t: #8A5A1E;
+      --hl-s: #2A721C;
+      --hl-n: #B83A30;
+      --hl-c: #8F8470;
       color-scheme: light;
     }
 
@@ -1163,6 +1165,7 @@
     .code-tabs button::before { content: "["; } .code-tabs button::after { content: "]"; }
     .code-tabs button[aria-selected="true"] { color: var(--ink); }
     .code-tabs .fname { font-size: inherit; }
+    @media (max-width: 480px) { .code-tabs .fname { display: none; } }
     .code-card pre { padding: 0 0 0 16px; font-size: inherit; border-left: 1px solid var(--rule); }
     .code-card pre .ln::before { display: none; }
 
@@ -1566,11 +1569,13 @@
         </div>
 
         <div class="code-card">
-          <div class="code-tabs" role="tablist" aria-label="Same record, three languages">
+          <div class="code-tabs" role="tablist" aria-label="Same record, four languages">
             <button type="button" role="tab" data-lang="jl" aria-selected="false" aria-controls="code-jl"
               id="tab-jl"><span class="dot"></span>Julia</button>
             <button type="button" role="tab" data-lang="c" aria-selected="true" aria-controls="code-c" id="tab-c"><span
                 class="dot"></span>C</button>
+            <button type="button" role="tab" data-lang="pl" aria-selected="false" aria-controls="code-pl"
+              id="tab-pl"><span class="dot"></span>Prolog</button>
             <button type="button" role="tab" data-lang="asm" aria-selected="false" aria-controls="code-asm"
               id="tab-asm"><span class="dot"></span>MIPS</button>
             <span class="fname" id="fname">marco.c</span>
@@ -1579,6 +1584,8 @@
             hidden><span class="ln"><span class="k">struct</span> <span class="t">Researcher</span></span><span class="ln">    name<span class="k">::</span><span class="t">String</span></span><span class="ln">    base<span class="k">::</span><span class="t">Symbol</span></span><span class="ln">    interests<span class="k">::</span><span class="t">Vector</span>{<span class="t">Symbol</span>}</span><span class="ln"><span class="k">end</span></span><span class="ln"></span><span class="ln"><span class="k">using</span> <span class="t">Sole</span>  <span class="c"># symbolic learning, made in Ferrara</span></span><span class="ln"></span><span class="ln">marco <span class="k">=</span> <span class="t">Researcher</span>(<span class="s">"Marco Perrotta"</span>, <span class="n">:Ferrara</span>,</span><span class="ln">    [<span class="n">:symbolic_ml</span>, <span class="n">:interpretability</span>, <span class="n">:computation</span>,</span><span class="ln">     <span class="n">:operations_research</span>, <span class="n">:modal_logic</span>])</span></pre>
           <pre id="code-c" role="tabpanel"
             aria-labelledby="tab-c"><span class="ln"><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span></span><span class="ln"><span class="k">#include</span> <span class="s">"sole.h"</span>  <span class="c">/* symbolic learning, made in Ferrara */</span></span><span class="ln"></span><span class="ln"><span class="k">typedef struct</span> {</span><span class="ln">    <span class="k">const char</span> *name, *base;</span><span class="ln">    <span class="k">const char</span> *interests[<span class="n">5</span>];</span><span class="ln">} <span class="t">Researcher</span>;</span><span class="ln"></span><span class="ln"><span class="k">int</span> main(<span class="k">void</span>) {</span><span class="ln">    <span class="t">Researcher</span> marco = { <span class="s">"Marco Perrotta"</span>, <span class="s">"Ferrara"</span>,</span><span class="ln">        { <span class="s">"symbolic ML"</span>, <span class="s">"interpretability"</span>, <span class="s">"computation"</span>,</span><span class="ln">          <span class="s">"operations research"</span>, <span class="s">"modal logic"</span> } };</span><span class="ln">    puts(marco.name);</span><span class="ln">    <span class="k">return</span> <span class="n">0</span>;</span><span class="ln">}</span></pre>
+          <pre id="code-pl" role="tabpanel" aria-labelledby="tab-pl"
+            hidden><span class="ln"><span class="k">:-</span> use_module(library(sole)).</span><span class="ln"><span class="c">% symbolic learning, made in Ferrara</span></span><span class="ln"></span><span class="ln">researcher(marco, <span class="s">'Marco Perrotta'</span>, <span class="n">ferrara</span>).</span><span class="ln"></span><span class="ln">interest(marco, <span class="n">symbolic_ml</span>).</span><span class="ln">interest(marco, <span class="n">interpretability</span>).</span><span class="ln">interest(marco, <span class="n">computation</span>).</span><span class="ln">interest(marco, <span class="n">operations_research</span>).</span><span class="ln">interest(marco, <span class="n">modal_logic</span>).</span><span class="ln"></span><span class="ln"><span class="k">?-</span> interest(marco, <span class="t">X</span>).  <span class="c">% X = symbolic_ml ;</span></span></pre>
           <pre id="code-asm" role="tabpanel" aria-labelledby="tab-asm"
             hidden><span class="ln">        <span class="k">.data</span></span><span class="ln">name:   <span class="k">.asciiz</span> <span class="s">"Marco Perrotta\n"</span></span><span class="ln"></span><span class="ln">        <span class="k">.text</span></span><span class="ln">main:   <span class="k">la</span>   <span class="t">$a0</span>, name</span><span class="ln">        <span class="k">li</span>   <span class="t">$v0</span>, <span class="n">4</span>          <span class="c"># print_string</span></span><span class="ln">        <span class="k">syscall</span></span><span class="ln">        <span class="k">li</span>   <span class="t">$v0</span>, <span class="n">10</span>         <span class="c"># exit</span></span><span class="ln">        <span class="k">syscall</span></span></pre>
         </div>
@@ -1904,6 +1911,7 @@
               <span class="chip fav">Haskell</span>
               <span class="chip fav">C</span>
               <span class="chip fav">MIPS Assembly</span>
+              <span class="chip fav">Prolog</span>
               <span class="chip">C++</span>
               <span class="chip">Java</span>
               <span class="chip">Python</span>
@@ -1944,7 +1952,7 @@
 
 
       <footer>
-        <span><span class="prompt">λ&gt;</span> :quit -- Ferrara, Italy</span>
+        <span><span class="prompt">?-</span> halt. % Ferrara, Italy</span>
         <span class="uptime" title="Online since 9 December 2024"><span class="prompt">$</span> uptime
           <span id="uptime">up since 2024-12-09</span></span>
       </footer>
@@ -2070,7 +2078,7 @@
     });
 
     // ---- Code tabs ----
-    const files = { jl: 'marco.jl', c: 'marco.c', asm: 'marco.asm' };
+    const files = { jl: 'marco.jl', c: 'marco.c', pl: 'marco.pl', asm: 'marco.asm' };
     const tabs = document.querySelectorAll('.code-tabs [role="tab"]');
     function selectTab(tab) {
       tabs.forEach(t => {
