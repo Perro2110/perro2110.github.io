@@ -1,4 +1,4 @@
-/* Shared by books.html and music.html. Colours are the same as in index.html. */
+/* Used by hobbies.html. Colours are the same as in index.html. */
 :root {
   --bg: #0F0F23;
   --ink: #E4E4EC;
@@ -60,33 +60,39 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .red { --c: var(--red); } .green { --c: var(--link); } .blue { --c: var(--blue); } .purple { --c: var(--accent); }
 
 /* ---- Books: spines on a shelf, --w is the thickness and --h the height ---- */
-.shelves { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px; }
-.shelf { display: flex; align-items: flex-end; gap: 2px; height: 232px; border-bottom: 2px solid var(--muted); margin-bottom: 24px; }
+.shelves { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; margin-bottom: 40px; }
+.shelf { display: flex; align-items: flex-end; gap: 2px; height: 212px; border-bottom: 2px solid var(--muted); }
 .spine {
   --k: 1;
-  width: calc(var(--w) * var(--k) * 1px); height: calc(var(--h) * 1px);
+  width: calc(var(--w) * var(--k) * 1px); height: calc(var(--h) * .92px);
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--c); color: var(--c);
   background: linear-gradient(var(--c), var(--c)) 0 8px / 100% 1px no-repeat,
     linear-gradient(var(--c), var(--c)) 0 calc(100% - 8px) / 100% 1px no-repeat;
   transition: transform .15s ease;
 }
-.spine span { writing-mode: vertical-rl; white-space: nowrap; font-size: 12px; line-height: 1; }
+.spine span { writing-mode: vertical-rl; white-space: nowrap; font-size: 11px; line-height: 1; }
 .spine [lang="it"] { transform: rotate(180deg); } /* Italian spines read bottom to top */
+button.spine { padding: 0; position: relative; }
+button.spine::before { content: none; }
 /* keeps the pointer on the book when it lifts */
-.spine { position: relative; }
-.spine.on::after { content: ""; position: absolute; inset: 0 0 -10px; }
-a.spine.on { transform: translateY(-10px); background-color: var(--c); color: var(--bg); }
-.titles li { padding: 4px 0 4px 12px; border-left: 2px solid transparent; scroll-margin-top: 112px; }
-.titles li.on { border-color: var(--c); }
-.titles li.on .t { color: var(--c); }
+button.spine::after { content: none; position: absolute; inset: 0 0 -10px; }
+button.spine:hover::after { content: ""; }
+button.spine:is(:hover, :focus-visible) { transform: translateY(-10px); background-color: var(--c); color: var(--bg); }
 .by { color: var(--muted); }
+
+dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid var(--muted); background: var(--bg); color: var(--ink); }
+dialog::backdrop { background: var(--bg); opacity: .8; }
+dialog form { display: flex; gap: 24px; align-items: flex-end; padding: 24px; }
+dialog .spine { flex: none; }
+dialog p { margin: 0 0 8px; }
+dialog button { margin-top: 16px; }
 
 /* ---- Music: a sleeve in pixels, the record slides out ---- */
 .hint { margin: 0 0 32px; color: var(--muted); }
-.records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; margin-bottom: 48px; }
+.records { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-bottom: 40px; font-size: 13px; line-height: 1.5; }
 .records a { display: block; color: var(--ink); }
-.cover { position: relative; display: block; width: 78%; max-width: 208px; aspect-ratio: 1; margin-bottom: 12px; }
+.cover { position: relative; display: block; width: 76px; aspect-ratio: 1; margin-bottom: 8px; }
 .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sleeve { background: var(--bg); border: 1px solid var(--c); padding: 10%; shape-rendering: crispEdges; }
 .disc { transform: translateX(16%); transition: transform .4s ease; fill: none; stroke: var(--muted); stroke-width: .5; }
@@ -97,6 +103,19 @@ a.spine.on { transform: translateY(-10px); background-color: var(--c); color: va
 .sleeve .o { fill: var(--ink-2); } .sleeve .m { fill: var(--muted); } .sleeve .r { fill: var(--red); }
 .sleeve .g { fill: var(--link); } .sleeve .b { fill: var(--blue); } .sleeve .a { fill: var(--accent); }
 .records .t, .album { display: block; }
+
+/* ---- TV sets, film strips, consoles and board games ---- */
+.still { display: block; margin-bottom: 8px; }
+.still svg { display: block; height: 80px; shape-rendering: crispEdges; }
+.still .o { fill: var(--ink-2); } .still .m { fill: var(--muted); } .still .r { fill: var(--red); }
+.still .g { fill: var(--link); } .still .b { fill: var(--blue); } .still .a { fill: var(--accent); }
+.still .box, .screen { fill: none; stroke: var(--c); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.screen { stroke: var(--rule); }
+.still .key { fill: var(--c); }
+.records a:is(:hover, :focus-visible) .screen { stroke: var(--c); }
+.records a:is(:hover, :focus-visible) .key { animation: frame-a .5s steps(1) infinite; }
+.records a:is(:hover, :focus-visible) .key + .key { animation-name: frame-b; }
+.records a:is(:hover, :focus-visible) .holes { animation: reel .4s linear infinite; }
 .album { color: var(--muted); }
 
 /* Pixel puppy, one still scene per page */
@@ -128,18 +147,24 @@ a.spine.on { transform: translateY(-10px); background-color: var(--c); color: va
   }
 }
 
+@keyframes reel {
+  to {
+    transform: translateY(4px);
+  }
+}
+
 @keyframes blink {
   94% {
     opacity: 0;
   }
 }
 
-@media (max-width: 860px) { .shelves { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .shelves { grid-template-columns: 1fr; } .records { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) {
   .layout { padding: 0 16px 48px; }
   .topbar { padding-top: 12px; }
   .spine { --k: .85; }
   .records { gap: 24px 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .mark * { animation: none !important; } .spine, .disc { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mark *, .holes, .key { animation: none !important; } .spine, .disc { transition: none; } }
 @media print { .topbar { position: static; } nav, #themeToggle { display: none !important; } }
